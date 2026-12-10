@@ -1,0 +1,169 @@
+ciudad,grupo,categoria,conteo,base,unidad,seleccion_multiple
+Arequipa,frecuencia,Una vez por semana,95,266,respuestas,False
+Arequipa,frecuencia,Varias veces por semana,75,266,respuestas,False
+Arequipa,frecuencia,Cada quince días,52,266,respuestas,False
+Arequipa,frecuencia,Ocasionalmente,27,266,respuestas,False
+Arequipa,frecuencia,Una vez al mes,17,266,respuestas,False
+Arequipa,permanencia,Entre 1 y 2 horas,129,266,respuestas,False
+Arequipa,permanencia,Entre 2 y 3 horas,78,266,respuestas,False
+Arequipa,permanencia,Más de 3 horas,36,266,respuestas,False
+Arequipa,permanencia,Menos de una hora,23,266,respuestas,False
+Arequipa,motivo,Compras,103,266,respuestas,False
+Arequipa,motivo,Entretenimiento,61,266,respuestas,False
+Arequipa,motivo,Paseo o encuentro con amigos y familiares.,41,266,respuestas,False
+Arequipa,motivo,Alimentación,37,266,respuestas,False
+Arequipa,motivo,Trámites o servicios,24,266,respuestas,False
+Arequipa,estres,Algunas veces,160,264,respuestas,False
+Arequipa,estres,Casi nunca,56,264,respuestas,False
+Arequipa,estres,"Sí, frecuentemente",42,264,respuestas,False
+Arequipa,estres,Nunca,6,264,respuestas,False
+Arequipa,momento,Después de realizar compras,101,264,respuestas,False
+Arequipa,momento,Durante una pausa entre actividades,67,264,respuestas,False
+Arequipa,momento,Mientras espero a alguien,49,264,respuestas,False
+Arequipa,momento,Antes de retirarme,32,264,respuestas,False
+Arequipa,momento,Al llegar al centro comercial,15,264,respuestas,False
+Arequipa,factores,Precio accesible,80,264,respuestas,False
+Arequipa,factores,Privacidad y tranquilidad,65,264,respuestas,False
+Arequipa,factores,Higiene y limpieza,58,264,respuestas,False
+Arequipa,factores,Comodidad de los sillones,57,264,respuestas,False
+Arequipa,factores,Ubicación y facilidad de acceso,4,264,respuestas,False
+Cajamarca,frecuencia,Varias veces por semana,123,275,respuestas,False
+Cajamarca,frecuencia,Una vez por semana,73,275,respuestas,False
+Cajamarca,frecuencia,Ocasionalmente,38,275,respuestas,False
+Cajamarca,frecuencia,Cada quince días,23,275,respuestas,False
+Cajamarca,frecuencia,Una vez al mes,18,275,respuestas,False
+Cajamarca,permanencia,Entre 1 y 2 horas,147,275,respuestas,False
+Cajamarca,permanencia,Menos de una hora,59,275,respuestas,False
+Cajamarca,permanencia,Entre 2 y 3 horas,37,275,respuestas,False
+Cajamarca,permanencia,Más de 3 horas,32,275,respuestas,False
+Cajamarca,motivo,Compras,128,275,respuestas,False
+Cajamarca,motivo,Paseo o encuentro con amigos y familiares.,73,275,respuestas,False
+Cajamarca,motivo,Entretenimiento,49,275,respuestas,False
+Cajamarca,motivo,Alimentación,20,275,respuestas,False
+Cajamarca,motivo,Trámites o servicios,5,275,respuestas,False
+Cajamarca,estres,Algunas veces,133,271,respuestas,False
+Cajamarca,estres,Nunca,50,271,respuestas,False
+Cajamarca,estres,Casi nunca,48,271,respuestas,False
+Cajamarca,estres,"Sí, frecuentemente",40,271,respuestas,False
+Cajamarca,momento,Durante una pausa entre actividades,88,271,respuestas,False
+Cajamarca,momento,Después de realizar compras,69,271,respuestas,False
+Cajamarca,momento,Mientras espero a alguien,51,271,respuestas,False
+Cajamarca,momento,Al llegar al centro comercial,37,271,respuestas,False
+Cajamarca,momento,Antes de retirarme,26,271,respuestas,False
+Cajamarca,factores,Precio accesible,123,274,respuestas,False
+Cajamarca,factores,Higiene y limpieza,52,274,respuestas,False
+Cajamarca,factores,Privacidad y tranquilidad,51,274,respuestas,False
+Cajamarca,factores,Comodidad de los sillones,45,274,respuestas,False
+Cajamarca,factores,Ubicación y facilidad de acceso,3,274,respuestas,False
+Chiclayo,frecuencia,Varias veces por semana,147,256,respuestas,False
+Chiclayo,frecuencia,Una vez por semana,71,256,respuestas,False
+Chiclayo,frecuencia,Cada quince días,32,256,respuestas,False
+Chiclayo,frecuencia,Una vez al mes,4,256,respuestas,False
+Chiclayo,frecuencia,Ocasionalmente,2,256,respuestas,False
+Chiclayo,permanencia,Entre 1 y 2 horas,224,257,respuestas,False
+Chiclayo,permanencia,Entre 2 y 3 horas,22,257,respuestas,False
+Chiclayo,permanencia,Menos de una hora,10,257,respuestas,False
+Chiclayo,permanencia,Más de 3 horas,1,257,respuestas,False
+Chiclayo,motivo,Compras,185,257,respuestas,False
+Chiclayo,motivo,Alimentación,35,257,respuestas,False
+Chiclayo,motivo,Entretenimiento,34,257,respuestas,False
+Chiclayo,motivo,Paseo o encuentro con amigos y familiares.,2,257,respuestas,False
+Chiclayo,motivo,Trámites o servicios,1,257,respuestas,False
+Chiclayo,estres,Nunca,106,256,respuestas,False
+Chiclayo,estres,Algunas veces,60,256,respuestas,False
+Chiclayo,estres,Casi nunca,57,256,respuestas,False
+Chiclayo,estres,"Sí, frecuentemente",33,256,respuestas,False
+Chiclayo,momento,Después de realizar compras,111,254,respuestas,False
+Chiclayo,momento,Durante una pausa entre actividades,66,254,respuestas,False
+Chiclayo,momento,Mientras espero a alguien,31,254,respuestas,False
+Chiclayo,momento,Antes de retirarme,25,254,respuestas,False
+Chiclayo,momento,Al llegar al centro comercial,21,254,respuestas,False
+Chiclayo,factores,Comodidad de los sillones,134,257,respuestas,False
+Chiclayo,factores,Privacidad y tranquilidad,51,257,respuestas,False
+Chiclayo,factores,Higiene y limpieza,42,257,respuestas,False
+Chiclayo,factores,Precio accesible,29,257,respuestas,False
+Chiclayo,factores,Ubicación y facilidad de acceso,1,257,respuestas,False
+Huancayo,frecuencia,Una vez por semana,68,259,respuestas,False
+Huancayo,frecuencia,Varias veces por semana,56,259,respuestas,False
+Huancayo,frecuencia,Cada quince días,49,259,respuestas,False
+Huancayo,frecuencia,Ocasionalmente,47,259,respuestas,False
+Huancayo,frecuencia,Una vez al mes,39,259,respuestas,False
+Huancayo,permanencia,Entre 1 y 2 horas,136,259,respuestas,False
+Huancayo,permanencia,Entre 2 y 3 horas,73,259,respuestas,False
+Huancayo,permanencia,Menos de una hora,25,259,respuestas,False
+Huancayo,permanencia,Más de 3 horas,25,259,respuestas,False
+Huancayo,motivo,Compras,130,259,respuestas,False
+Huancayo,motivo,Entretenimiento,59,259,respuestas,False
+Huancayo,motivo,Paseo o encuentro con amigos y familiares.,39,259,respuestas,False
+Huancayo,motivo,Alimentación,21,259,respuestas,False
+Huancayo,motivo,Trámites o servicios,10,259,respuestas,False
+Huancayo,estres,Nunca,99,258,respuestas,False
+Huancayo,estres,Algunas veces,78,258,respuestas,False
+Huancayo,estres,"Sí, frecuentemente",49,258,respuestas,False
+Huancayo,estres,Casi nunca,32,258,respuestas,False
+Huancayo,momento,Durante una pausa entre actividades,75,258,respuestas,False
+Huancayo,momento,Antes de retirarme,57,258,respuestas,False
+Huancayo,momento,Después de realizar compras,56,258,respuestas,False
+Huancayo,momento,Mientras espero a alguien,50,258,respuestas,False
+Huancayo,momento,Al llegar al centro comercial,20,258,respuestas,False
+Huancayo,factores,Comodidad de los sillones,80,259,respuestas,False
+Huancayo,factores,Higiene y limpieza,56,259,respuestas,False
+Huancayo,factores,Precio accesible,55,259,respuestas,False
+Huancayo,factores,Privacidad y tranquilidad,50,259,respuestas,False
+Huancayo,factores,Ubicación y facilidad de acceso,18,259,respuestas,False
+Lima Bellavista,frecuencia,Cada quince días,94,260,respuestas,False
+Lima Bellavista,frecuencia,Una vez por semana,85,260,respuestas,False
+Lima Bellavista,frecuencia,Varias veces por semana,36,260,respuestas,False
+Lima Bellavista,frecuencia,Una vez al mes,32,260,respuestas,False
+Lima Bellavista,frecuencia,Ocasionalmente,13,260,respuestas,False
+Lima Bellavista,permanencia,Entre 1 y 2 horas,120,260,respuestas,False
+Lima Bellavista,permanencia,Entre 2 y 3 horas,86,260,respuestas,False
+Lima Bellavista,permanencia,Menos de una hora,32,260,respuestas,False
+Lima Bellavista,permanencia,Más de 3 horas,22,260,respuestas,False
+Lima Bellavista,motivo,Entretenimiento,96,260,respuestas,False
+Lima Bellavista,motivo,Trámites o servicios,57,260,respuestas,False
+Lima Bellavista,motivo,Alimentación,51,260,respuestas,False
+Lima Bellavista,motivo,Compras,34,260,respuestas,False
+Lima Bellavista,motivo,Paseo o encuentro con amigos y familiares.,22,260,respuestas,False
+Lima Bellavista,estres,Algunas veces,107,261,respuestas,False
+Lima Bellavista,estres,Casi nunca,100,261,respuestas,False
+Lima Bellavista,estres,"Sí, frecuentemente",39,261,respuestas,False
+Lima Bellavista,estres,Nunca,15,261,respuestas,False
+Lima Bellavista,momento,Durante una pausa entre actividades,82,261,respuestas,False
+Lima Bellavista,momento,Después de realizar compras,66,261,respuestas,False
+Lima Bellavista,momento,Mientras espero a alguien,57,261,respuestas,False
+Lima Bellavista,momento,Al llegar al centro comercial,38,261,respuestas,False
+Lima Bellavista,momento,Antes de retirarme,18,261,respuestas,False
+Lima Bellavista,factores,Higiene y limpieza,84,261,respuestas,False
+Lima Bellavista,factores,Comodidad de los sillones,60,261,respuestas,False
+Lima Bellavista,factores,Precio accesible,53,261,respuestas,False
+Lima Bellavista,factores,Privacidad y tranquilidad,50,261,respuestas,False
+Lima Bellavista,factores,Ubicación y facilidad de acceso,14,261,respuestas,False
+Lima Comas,frecuencia,Varias veces por semana,114,255,respuestas,False
+Lima Comas,frecuencia,Una vez por semana,65,255,respuestas,False
+Lima Comas,frecuencia,Ocasionalmente,30,255,respuestas,False
+Lima Comas,frecuencia,Cada quince días,28,255,respuestas,False
+Lima Comas,frecuencia,Una vez al mes,18,255,respuestas,False
+Lima Comas,permanencia,Entre 1 y 2 horas,105,252,respuestas,False
+Lima Comas,permanencia,Entre 2 y 3 horas,55,252,respuestas,False
+Lima Comas,permanencia,Menos de una hora,54,252,respuestas,False
+Lima Comas,permanencia,Más de 3 horas,38,252,respuestas,False
+Lima Comas,motivo,Compras,77,254,respuestas,False
+Lima Comas,motivo,Entretenimiento,61,254,respuestas,False
+Lima Comas,motivo,Alimentación,48,254,respuestas,False
+Lima Comas,motivo,Paseo o encuentro con amigos y familiares.,43,254,respuestas,False
+Lima Comas,motivo,Trámites o servicios,25,254,respuestas,False
+Lima Comas,estres,Algunas veces,106,254,respuestas,False
+Lima Comas,estres,"Sí, frecuentemente",71,254,respuestas,False
+Lima Comas,estres,Casi nunca,66,254,respuestas,False
+Lima Comas,estres,Nunca,11,254,respuestas,False
+Lima Comas,momento,Después de realizar compras,88,250,respuestas,False
+Lima Comas,momento,Durante una pausa entre actividades,65,250,respuestas,False
+Lima Comas,momento,Al llegar al centro comercial,53,250,respuestas,False
+Lima Comas,momento,Mientras espero a alguien,26,250,respuestas,False
+Lima Comas,momento,Antes de retirarme,18,250,respuestas,False
+Lima Comas,factores,Precio accesible,94,252,respuestas,False
+Lima Comas,factores,Comodidad de los sillones,71,252,respuestas,False
+Lima Comas,factores,Higiene y limpieza,49,252,respuestas,False
+Lima Comas,factores,Privacidad y tranquilidad,31,252,respuestas,False
+Lima Comas,factores,Ubicación y facilidad de acceso,7,252,respuestas,False

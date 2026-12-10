@@ -1,0 +1,256 @@
+.peru-selector {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--surface);
+  margin-bottom: 26px;
+  box-shadow: var(--shadow);
+}
+.peru-map-panel {
+  position: relative;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    var(--violet-tint),
+    var(--surface) 75%
+  );
+  padding: 27px 30px 20px;
+  min-width: 0;
+}
+.peru-map-heading h2 {
+  font-size: 25px;
+  letter-spacing: -0.7px;
+  font-weight: 500;
+  margin: 9px 0;
+}
+.peru-map-heading h2 > span {
+  color: var(--violet);
+}
+.peru-map-heading p,
+.peru-selection-panel > p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+.peru-map {
+  width: 100%;
+  height: 390px;
+  display: block;
+  overflow: visible;
+}
+.peru-outline {
+  fill: url(#peru-fill);
+  stroke: var(--lavender);
+  stroke-width: 1.3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 8px 9px #8b5cf612);
+}
+.peru-ocean {
+  fill: var(--muted);
+  font-size: 9px;
+  letter-spacing: 3px;
+  opacity: 0.65;
+}
+.peru-point {
+  cursor: pointer;
+  outline: none;
+}
+.peru-touch {
+  fill: transparent;
+}
+.peru-halo {
+  fill: var(--lavender);
+  opacity: 0.15;
+}
+.peru-dot {
+  fill: var(--surface);
+  stroke: var(--lavender);
+  stroke-width: 2.5;
+}
+.peru-point text {
+  font-size: 14px;
+  font-weight: 500;
+  fill: var(--muted);
+  paint-order: stroke;
+  stroke: var(--surface);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.peru-point.is-selected .peru-dot {
+  fill: var(--violet);
+  stroke: var(--surface);
+}
+.peru-point.is-selected text {
+  fill: var(--violet-dark);
+}
+.peru-point:hover .peru-halo,
+.peru-point:focus-visible .peru-halo,
+.peru-point.is-focused .peru-halo {
+  opacity: 0.45;
+}
+.peru-point:focus-visible .peru-dot {
+  stroke: var(--violet-dark);
+}
+.peru-legend {
+  display: flex;
+  justify-content: center;
+  gap: 22px;
+  font-size: 11px;
+  color: var(--muted);
+}
+.peru-legend > span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+.peru-legend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--violet);
+}
+.peru-legend > span + span i {
+  background: var(--surface);
+  border: 2px solid var(--lavender);
+}
+.peru-map-note {
+  font-size: 10px;
+  color: var(--muted);
+  text-align: center;
+  margin-top: 14px;
+  line-height: 1.8;
+}
+.peru-selection-panel {
+  border-left: 1px solid var(--border);
+  padding: 30px;
+  background: var(--surface);
+}
+.map-panel-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: var(--pink-light);
+  color: var(--pink-text);
+  margin-bottom: 18px;
+}
+.peru-selection-panel h3 {
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.4px;
+  margin-bottom: 10px;
+}
+.peru-selection-count {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 23px 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.peru-selection-count strong {
+  font-size: 32px;
+  font-weight: 500;
+  color: var(--violet-dark);
+}
+.peru-site-list {
+  display: grid;
+  gap: 9px;
+}
+.peru-site-list label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 13px;
+  min-height: 44px;
+}
+.peru-site-list label.active {
+  background: var(--violet-tint);
+  border-color: var(--lavender);
+  color: var(--violet-dark);
+}
+.peru-site-list label > svg:last-child {
+  margin-left: auto;
+}
+.peru-selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 18px 0;
+}
+.peru-selection-actions button {
+  border: 0;
+  background: transparent;
+  color: var(--violet-dark);
+  font-size: 12px;
+  padding: 5px 0;
+}
+.peru-selection-panel .peru-selection-hint {
+  font-size: 11px;
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+@media (max-width: 900px) {
+  .peru-selector {
+    grid-template-columns: minmax(0, 1.2fr) minmax(240px, 1fr);
+  }
+  .peru-map-panel,
+  .peru-selection-panel {
+    padding: 22px;
+  }
+  .peru-map {
+    height: 350px;
+  }
+}
+@media (max-width: 640px) {
+  .peru-selector {
+    grid-template-columns: 1fr;
+  }
+  .peru-selection-panel {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+  .peru-map {
+    height: 350px;
+  }
+  .peru-map-heading h2 {
+    font-size: 23px;
+  }
+  .peru-site-list {
+    grid-template-columns: 1fr 1fr;
+  }
+  .peru-site-list label {
+    font-size: 12px;
+    padding: 10px;
+    flex-wrap: wrap;
+  }
+  .peru-site-list label > svg {
+    display: none;
+  }
+}
+.peru-department {
+  fill: var(--pink-light);
+  stroke: var(--surface);
+  stroke-width: 0.8;
+  stroke-linejoin: round;
+  transition: fill var(--motion);
+}
+.peru-department.is-selected {
+  fill: var(--lavender);
+  stroke: var(--violet);
+  stroke-width: 0.8;
+}
+.peru-department[data-department="LIMA"],
+.peru-department[data-department="AREQUIPA"],
+.peru-department[data-department="CAJAMARCA"],
+.peru-department[data-department="LAMBAYEQUE"],
+.peru-department[data-department="JUNIN"] {
+  cursor: pointer;
+}

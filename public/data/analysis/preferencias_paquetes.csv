@@ -1,0 +1,36 @@
+ciudad,grupo,categoria,conteo,base,precio,duracion
+Arequipa,paquete,S/ 20 · 20 min,101,266,20.0,20.0
+Arequipa,paquete,S/ 15 · 15 min,93,266,15.0,15.0
+Arequipa,paquete,S/ 30 · 30 min,44,266,30.0,30.0
+Arequipa,paquete,Ninguna de las alternativas,16,266,,
+Arequipa,paquete,S/ 40 · 40 min,9,266,40.0,40.0
+Arequipa,paquete,Más de 40 minutos por un precio superior a S/ 40.,3,266,,
+Cajamarca,paquete,S/ 15 · 15 min,138,275,15.0,15.0
+Cajamarca,paquete,Ninguna de las alternativas,56,275,,
+Cajamarca,paquete,S/ 20 · 20 min,55,275,20.0,20.0
+Cajamarca,paquete,S/ 30 · 30 min,20,275,30.0,30.0
+Cajamarca,paquete,S/ 40 · 40 min,6,275,40.0,40.0
+Chiclayo,paquete,S/ 20 · 20 min,134,257,20.0,20.0
+Chiclayo,paquete,S/ 15 · 15 min,97,257,15.0,15.0
+Chiclayo,paquete,S/ 30 · 30 min,21,257,30.0,30.0
+Chiclayo,paquete,S/ 40 · 40 min,3,257,40.0,40.0
+Chiclayo,paquete,Ninguna de las alternativas,1,257,,
+Chiclayo,paquete,Más de 40 minutos por un precio superior a S/ 40.,1,257,,
+Huancayo,paquete,S/ 15 · 15 min,127,259,15.0,15.0
+Huancayo,paquete,S/ 20 · 20 min,62,259,20.0,20.0
+Huancayo,paquete,Ninguna de las alternativas,46,259,,
+Huancayo,paquete,S/ 30 · 30 min,20,259,30.0,30.0
+Huancayo,paquete,S/ 40 · 40 min,2,259,40.0,40.0
+Huancayo,paquete,Más de 40 minutos por un precio superior a S/ 40.,2,259,,
+Lima Bellavista,paquete,S/ 15 · 15 min,64,259,15.0,15.0
+Lima Bellavista,paquete,S/ 30 · 30 min,60,259,30.0,30.0
+Lima Bellavista,paquete,S/ 40 · 40 min,56,259,40.0,40.0
+Lima Bellavista,paquete,S/ 20 · 20 min,52,259,20.0,20.0
+Lima Bellavista,paquete,Más de 40 minutos por un precio superior a S/ 40.,19,259,,
+Lima Bellavista,paquete,Ninguna de las alternativas,8,259,,
+Lima Comas,paquete,S/ 15 · 15 min,109,253,15.0,15.0
+Lima Comas,paquete,S/ 20 · 20 min,79,253,20.0,20.0
+Lima Comas,paquete,S/ 30 · 30 min,33,253,30.0,30.0
+Lima Comas,paquete,Ninguna de las alternativas,17,253,,
+Lima Comas,paquete,S/ 40 · 40 min,10,253,40.0,40.0
+Lima Comas,paquete,Más de 40 minutos por un precio superior a S/ 40.,5,253,,

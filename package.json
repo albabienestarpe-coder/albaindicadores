@@ -1,0 +1,35 @@
+{
+  "name": "alba-bienestar-analytics",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "node scripts/preview.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:browser": "playwright test",
+    "format": "prettier --write src tests scripts docs *.ts *.mjs *.json README.md"
+  },
+  "dependencies": {
+    "echarts": "^6.0.0",
+    "lucide-react": "0.468.0",
+    "next": "16.2.6",
+    "papaparse": "^5.5.3",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.58.0",
+    "@types/node": "^22.0.0",
+    "@types/papaparse": "^5.3.16",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "eslint": "^9.39.0",
+    "eslint-config-next": "16.2.6",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "vitest": "3.2.4"
+  }
+}

@@ -1,0 +1,189 @@
+ciudad,grupo,categoria,conteo,base,unidad,seleccion_multiple
+Arequipa,expectativas,Alimentación,10,241,respuestas,True
+Arequipa,expectativas,Ambiente y diseño,22,241,respuestas,True
+Arequipa,expectativas,Aromas,22,241,respuestas,True
+Arequipa,expectativas,Atención al cliente,12,241,respuestas,True
+Arequipa,expectativas,Bebidas,4,241,respuestas,True
+Arequipa,expectativas,Calidad y efectividad,3,241,respuestas,True
+Arequipa,expectativas,Comodidad y equipamiento,54,241,respuestas,True
+Arequipa,expectativas,Entretenimiento,8,241,respuestas,True
+Arequipa,expectativas,Higiene,15,241,respuestas,True
+Arequipa,expectativas,Masaje y relajación,40,241,respuestas,True
+Arequipa,expectativas,Música,27,241,respuestas,True
+Arequipa,expectativas,Precio y promociones,3,241,respuestas,True
+Arequipa,expectativas,Privacidad y tranquilidad,65,241,respuestas,True
+Arequipa,expectativas,Seguridad y resguardo,1,241,respuestas,True
+Arequipa,expectativas,Servicios complementarios,1,241,respuestas,True
+Arequipa,expectativas,Tecnología y conectividad,3,241,respuestas,True
+Arequipa,expectativas,Ubicación y accesibilidad,3,241,respuestas,True
+Arequipa,fidelizacion,Alimentación,4,241,respuestas,True
+Arequipa,fidelizacion,Ambiente y diseño,4,241,respuestas,True
+Arequipa,fidelizacion,Aromas,5,241,respuestas,True
+Arequipa,fidelizacion,Atención al cliente,70,241,respuestas,True
+Arequipa,fidelizacion,Bebidas,3,241,respuestas,True
+Arequipa,fidelizacion,Calidad y efectividad,12,241,respuestas,True
+Arequipa,fidelizacion,Comodidad y equipamiento,48,241,respuestas,True
+Arequipa,fidelizacion,Entretenimiento,2,241,respuestas,True
+Arequipa,fidelizacion,Higiene,22,241,respuestas,True
+Arequipa,fidelizacion,Masaje y relajación,15,241,respuestas,True
+Arequipa,fidelizacion,Música,3,241,respuestas,True
+Arequipa,fidelizacion,Otras expectativas,1,241,respuestas,True
+Arequipa,fidelizacion,Precio y promociones,65,241,respuestas,True
+Arequipa,fidelizacion,Privacidad y tranquilidad,35,241,respuestas,True
+Arequipa,fidelizacion,Seguridad y resguardo,2,241,respuestas,True
+Cajamarca,expectativas,Alimentación,19,252,respuestas,True
+Cajamarca,expectativas,Ambiente y diseño,15,252,respuestas,True
+Cajamarca,expectativas,Aromas,33,252,respuestas,True
+Cajamarca,expectativas,Atención al cliente,19,252,respuestas,True
+Cajamarca,expectativas,Bebidas,21,252,respuestas,True
+Cajamarca,expectativas,Calidad y efectividad,1,252,respuestas,True
+Cajamarca,expectativas,Comodidad y equipamiento,24,252,respuestas,True
+Cajamarca,expectativas,Entretenimiento,14,252,respuestas,True
+Cajamarca,expectativas,Higiene,13,252,respuestas,True
+Cajamarca,expectativas,Masaje y relajación,51,252,respuestas,True
+Cajamarca,expectativas,Música,48,252,respuestas,True
+Cajamarca,expectativas,Otras expectativas,1,252,respuestas,True
+Cajamarca,expectativas,Precio y promociones,6,252,respuestas,True
+Cajamarca,expectativas,Privacidad y tranquilidad,30,252,respuestas,True
+Cajamarca,expectativas,Seguridad y resguardo,5,252,respuestas,True
+Cajamarca,expectativas,Servicios complementarios,3,252,respuestas,True
+Cajamarca,expectativas,Tecnología y conectividad,1,252,respuestas,True
+Cajamarca,expectativas,Ubicación y accesibilidad,1,252,respuestas,True
+Cajamarca,fidelizacion,Alimentación,5,252,respuestas,True
+Cajamarca,fidelizacion,Ambiente y diseño,5,252,respuestas,True
+Cajamarca,fidelizacion,Aromas,2,252,respuestas,True
+Cajamarca,fidelizacion,Atención al cliente,99,252,respuestas,True
+Cajamarca,fidelizacion,Bebidas,5,252,respuestas,True
+Cajamarca,fidelizacion,Calidad y efectividad,16,252,respuestas,True
+Cajamarca,fidelizacion,Comodidad y equipamiento,21,252,respuestas,True
+Cajamarca,fidelizacion,Entretenimiento,2,252,respuestas,True
+Cajamarca,fidelizacion,Higiene,10,252,respuestas,True
+Cajamarca,fidelizacion,Masaje y relajación,13,252,respuestas,True
+Cajamarca,fidelizacion,Música,3,252,respuestas,True
+Cajamarca,fidelizacion,Otras expectativas,4,252,respuestas,True
+Cajamarca,fidelizacion,Precio y promociones,84,252,respuestas,True
+Cajamarca,fidelizacion,Privacidad y tranquilidad,17,252,respuestas,True
+Cajamarca,fidelizacion,Seguridad y resguardo,3,252,respuestas,True
+Cajamarca,fidelizacion,Sin expectativas adicionales,1,252,respuestas,True
+Chiclayo,expectativas,Ambiente y diseño,2,29,respuestas,True
+Chiclayo,expectativas,Atención al cliente,3,29,respuestas,True
+Chiclayo,expectativas,Bebidas,4,29,respuestas,True
+Chiclayo,expectativas,Comodidad y equipamiento,5,29,respuestas,True
+Chiclayo,expectativas,Entretenimiento,2,29,respuestas,True
+Chiclayo,expectativas,Higiene,1,29,respuestas,True
+Chiclayo,expectativas,Masaje y relajación,4,29,respuestas,True
+Chiclayo,expectativas,Privacidad y tranquilidad,9,29,respuestas,True
+Chiclayo,expectativas,Servicios complementarios,1,29,respuestas,True
+Chiclayo,fidelizacion,Ambiente y diseño,1,30,respuestas,True
+Chiclayo,fidelizacion,Atención al cliente,14,30,respuestas,True
+Chiclayo,fidelizacion,Bebidas,2,30,respuestas,True
+Chiclayo,fidelizacion,Comodidad y equipamiento,6,30,respuestas,True
+Chiclayo,fidelizacion,Higiene,2,30,respuestas,True
+Chiclayo,fidelizacion,Masaje y relajación,1,30,respuestas,True
+Chiclayo,fidelizacion,Precio y promociones,8,30,respuestas,True
+Chiclayo,fidelizacion,Privacidad y tranquilidad,4,30,respuestas,True
+Huancayo,expectativas,Alimentación,21,249,respuestas,True
+Huancayo,expectativas,Ambiente y diseño,9,249,respuestas,True
+Huancayo,expectativas,Aromas,28,249,respuestas,True
+Huancayo,expectativas,Atención al cliente,10,249,respuestas,True
+Huancayo,expectativas,Bebidas,30,249,respuestas,True
+Huancayo,expectativas,Calidad y efectividad,2,249,respuestas,True
+Huancayo,expectativas,Comodidad y equipamiento,18,249,respuestas,True
+Huancayo,expectativas,Entretenimiento,18,249,respuestas,True
+Huancayo,expectativas,Higiene,13,249,respuestas,True
+Huancayo,expectativas,Masaje y relajación,28,249,respuestas,True
+Huancayo,expectativas,Música,41,249,respuestas,True
+Huancayo,expectativas,No interesado en el servicio,1,249,respuestas,True
+Huancayo,expectativas,Otras expectativas,1,249,respuestas,True
+Huancayo,expectativas,Precio y promociones,6,249,respuestas,True
+Huancayo,expectativas,Privacidad y tranquilidad,55,249,respuestas,True
+Huancayo,expectativas,Seguridad y resguardo,1,249,respuestas,True
+Huancayo,expectativas,Servicios complementarios,2,249,respuestas,True
+Huancayo,expectativas,Sin expectativas adicionales,1,249,respuestas,True
+Huancayo,expectativas,Tecnología y conectividad,3,249,respuestas,True
+Huancayo,fidelizacion,Alimentación,4,253,respuestas,True
+Huancayo,fidelizacion,Ambiente y diseño,5,253,respuestas,True
+Huancayo,fidelizacion,Aromas,6,253,respuestas,True
+Huancayo,fidelizacion,Atención al cliente,92,253,respuestas,True
+Huancayo,fidelizacion,Bebidas,22,253,respuestas,True
+Huancayo,fidelizacion,Calidad y efectividad,9,253,respuestas,True
+Huancayo,fidelizacion,Comodidad y equipamiento,23,253,respuestas,True
+Huancayo,fidelizacion,Entretenimiento,8,253,respuestas,True
+Huancayo,fidelizacion,Higiene,16,253,respuestas,True
+Huancayo,fidelizacion,Masaje y relajación,13,253,respuestas,True
+Huancayo,fidelizacion,Música,9,253,respuestas,True
+Huancayo,fidelizacion,No interesado en el servicio,1,253,respuestas,True
+Huancayo,fidelizacion,Precio y promociones,42,253,respuestas,True
+Huancayo,fidelizacion,Privacidad y tranquilidad,22,253,respuestas,True
+Huancayo,fidelizacion,Seguridad y resguardo,3,253,respuestas,True
+Huancayo,fidelizacion,Servicios complementarios,1,253,respuestas,True
+Huancayo,fidelizacion,Tecnología y conectividad,1,253,respuestas,True
+Huancayo,fidelizacion,Ubicación y accesibilidad,1,253,respuestas,True
+Lima Bellavista,expectativas,Alimentación,5,221,respuestas,True
+Lima Bellavista,expectativas,Ambiente y diseño,32,221,respuestas,True
+Lima Bellavista,expectativas,Aromas,4,221,respuestas,True
+Lima Bellavista,expectativas,Atención al cliente,7,221,respuestas,True
+Lima Bellavista,expectativas,Bebidas,11,221,respuestas,True
+Lima Bellavista,expectativas,Calidad y efectividad,1,221,respuestas,True
+Lima Bellavista,expectativas,Comodidad y equipamiento,37,221,respuestas,True
+Lima Bellavista,expectativas,Entretenimiento,4,221,respuestas,True
+Lima Bellavista,expectativas,Higiene,11,221,respuestas,True
+Lima Bellavista,expectativas,Masaje y relajación,17,221,respuestas,True
+Lima Bellavista,expectativas,Música,21,221,respuestas,True
+Lima Bellavista,expectativas,Otras expectativas,1,221,respuestas,True
+Lima Bellavista,expectativas,Precio y promociones,26,221,respuestas,True
+Lima Bellavista,expectativas,Privacidad y tranquilidad,42,221,respuestas,True
+Lima Bellavista,expectativas,Seguridad y resguardo,4,221,respuestas,True
+Lima Bellavista,expectativas,Servicios complementarios,3,221,respuestas,True
+Lima Bellavista,expectativas,Tecnología y conectividad,4,221,respuestas,True
+Lima Bellavista,expectativas,Ubicación y accesibilidad,1,221,respuestas,True
+Lima Bellavista,fidelizacion,Alimentación,1,227,respuestas,True
+Lima Bellavista,fidelizacion,Ambiente y diseño,8,227,respuestas,True
+Lima Bellavista,fidelizacion,Aromas,1,227,respuestas,True
+Lima Bellavista,fidelizacion,Atención al cliente,64,227,respuestas,True
+Lima Bellavista,fidelizacion,Bebidas,4,227,respuestas,True
+Lima Bellavista,fidelizacion,Calidad y efectividad,9,227,respuestas,True
+Lima Bellavista,fidelizacion,Comodidad y equipamiento,35,227,respuestas,True
+Lima Bellavista,fidelizacion,Entretenimiento,1,227,respuestas,True
+Lima Bellavista,fidelizacion,Higiene,11,227,respuestas,True
+Lima Bellavista,fidelizacion,Masaje y relajación,6,227,respuestas,True
+Lima Bellavista,fidelizacion,Música,3,227,respuestas,True
+Lima Bellavista,fidelizacion,Otras expectativas,2,227,respuestas,True
+Lima Bellavista,fidelizacion,Precio y promociones,81,227,respuestas,True
+Lima Bellavista,fidelizacion,Privacidad y tranquilidad,14,227,respuestas,True
+Lima Bellavista,fidelizacion,Seguridad y resguardo,3,227,respuestas,True
+Lima Comas,expectativas,Alimentación,5,198,respuestas,True
+Lima Comas,expectativas,Ambiente y diseño,19,198,respuestas,True
+Lima Comas,expectativas,Aromas,3,198,respuestas,True
+Lima Comas,expectativas,Atención al cliente,10,198,respuestas,True
+Lima Comas,expectativas,Bebidas,14,198,respuestas,True
+Lima Comas,expectativas,Comodidad y equipamiento,24,198,respuestas,True
+Lima Comas,expectativas,Entretenimiento,16,198,respuestas,True
+Lima Comas,expectativas,Higiene,10,198,respuestas,True
+Lima Comas,expectativas,Masaje y relajación,27,198,respuestas,True
+Lima Comas,expectativas,Música,20,198,respuestas,True
+Lima Comas,expectativas,No interesado en el servicio,1,198,respuestas,True
+Lima Comas,expectativas,Precio y promociones,12,198,respuestas,True
+Lima Comas,expectativas,Privacidad y tranquilidad,37,198,respuestas,True
+Lima Comas,expectativas,Seguridad y resguardo,12,198,respuestas,True
+Lima Comas,expectativas,Sin expectativas adicionales,3,198,respuestas,True
+Lima Comas,expectativas,Tecnología y conectividad,4,198,respuestas,True
+Lima Comas,expectativas,Ubicación y accesibilidad,2,198,respuestas,True
+Lima Comas,fidelizacion,Alimentación,1,212,respuestas,True
+Lima Comas,fidelizacion,Ambiente y diseño,5,212,respuestas,True
+Lima Comas,fidelizacion,Aromas,1,212,respuestas,True
+Lima Comas,fidelizacion,Atención al cliente,51,212,respuestas,True
+Lima Comas,fidelizacion,Bebidas,4,212,respuestas,True
+Lima Comas,fidelizacion,Calidad y efectividad,5,212,respuestas,True
+Lima Comas,fidelizacion,Comodidad y equipamiento,38,212,respuestas,True
+Lima Comas,fidelizacion,Entretenimiento,4,212,respuestas,True
+Lima Comas,fidelizacion,Higiene,13,212,respuestas,True
+Lima Comas,fidelizacion,Masaje y relajación,10,212,respuestas,True
+Lima Comas,fidelizacion,Música,9,212,respuestas,True
+Lima Comas,fidelizacion,No interesado en el servicio,1,212,respuestas,True
+Lima Comas,fidelizacion,Otras expectativas,2,212,respuestas,True
+Lima Comas,fidelizacion,Precio y promociones,81,212,respuestas,True
+Lima Comas,fidelizacion,Privacidad y tranquilidad,21,212,respuestas,True
+Lima Comas,fidelizacion,Seguridad y resguardo,7,212,respuestas,True
+Lima Comas,fidelizacion,Sin expectativas adicionales,3,212,respuestas,True
+Lima Comas,fidelizacion,Tecnología y conectividad,1,212,respuestas,True

@@ -1,0 +1,74 @@
+/* Consistent readable labels; metadata remains visually secondary. */
+.nav-children > a {
+  font-size: 14px;
+}
+.sidebar-help,
+.collapse-button {
+  font-size: 13px;
+}
+.page-heading p {
+  font-size: 14px;
+}
+.metric-top {
+  font-size: 14px;
+}
+.metric > p {
+  font-size: 12px;
+}
+.chart-heading h2 {
+  font-size: 16px;
+}
+.chart-heading p,
+.chart-insight {
+  font-size: 12px;
+}
+.chart-source {
+  font-size: 11px;
+}
+.insight-banner p {
+  font-size: 13px;
+}
+.insight-banner h2 {
+  font-size: 18px;
+}
+.overview-kicker > span:last-child,
+.content-meta {
+  font-size: 12px;
+}
+.demo-banner {
+  font-size: 12px;
+}
+.city-select select {
+  font-size: 14px;
+}
+.number-field,
+.select-field,
+.scenario-tabs > button {
+  font-size: 14px;
+}
+@media (max-width: 640px) {
+  .metric-top {
+    font-size: 12px;
+  }
+  .metric > p {
+    font-size: 11px;
+  }
+  .metric-icon {
+    display: none;
+  }
+  .metric > strong {
+    font-size: 27px;
+  }
+  .content-meta {
+    font-size: 10px;
+  }
+  .scenario-tabs > button {
+    font-size: 12px;
+  }
+  .number-field {
+    font-size: 12px;
+  }
+  .insight-banner h2 {
+    font-size: 16px;
+  }
+}

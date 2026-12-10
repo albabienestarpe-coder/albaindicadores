@@ -1,0 +1,115 @@
+ciudad,grupo,categoria,conteo,base,unidad,seleccion_multiple
+Arequipa,interes,Probablemente sí,135,266,respuestas,False
+Arequipa,interes,Definitivamente sí,101,266,respuestas,False
+Arequipa,interes,Indecisos,24,266,respuestas,False
+Arequipa,interes,Probablemente no,6,266,respuestas,False
+Arequipa,intencion,Probablemente sí,149,266,respuestas,False
+Arequipa,intencion,Definitivamente sí,62,266,respuestas,False
+Arequipa,intencion,Indecisos,34,266,respuestas,False
+Arequipa,intencion,Probablemente no,16,266,respuestas,False
+Arequipa,intencion,Definitivamente no,5,266,respuestas,False
+Cajamarca,interes,Definitivamente sí,190,274,respuestas,False
+Cajamarca,interes,Probablemente sí,70,274,respuestas,False
+Cajamarca,interes,Indecisos,10,274,respuestas,False
+Cajamarca,interes,Definitivamente no,3,274,respuestas,False
+Cajamarca,interes,Probablemente no,1,274,respuestas,False
+Cajamarca,intencion,Definitivamente sí,144,275,respuestas,False
+Cajamarca,intencion,Probablemente sí,94,275,respuestas,False
+Cajamarca,intencion,Indecisos,22,275,respuestas,False
+Cajamarca,intencion,Probablemente no,9,275,respuestas,False
+Cajamarca,intencion,Definitivamente no,6,275,respuestas,False
+Chiclayo,interes,Definitivamente sí,224,256,respuestas,False
+Chiclayo,interes,Probablemente sí,30,256,respuestas,False
+Chiclayo,interes,Probablemente no,1,256,respuestas,False
+Chiclayo,interes,Definitivamente no,1,256,respuestas,False
+Chiclayo,intencion,Definitivamente sí,163,257,respuestas,False
+Chiclayo,intencion,Probablemente sí,93,257,respuestas,False
+Chiclayo,intencion,Probablemente no,1,257,respuestas,False
+Huancayo,interes,Definitivamente sí,161,258,respuestas,False
+Huancayo,interes,Probablemente sí,66,258,respuestas,False
+Huancayo,interes,Indecisos,16,258,respuestas,False
+Huancayo,interes,Definitivamente no,9,258,respuestas,False
+Huancayo,interes,Probablemente no,6,258,respuestas,False
+Huancayo,intencion,Definitivamente sí,137,259,respuestas,False
+Huancayo,intencion,Probablemente sí,80,259,respuestas,False
+Huancayo,intencion,Indecisos,20,259,respuestas,False
+Huancayo,intencion,Definitivamente no,16,259,respuestas,False
+Huancayo,intencion,Probablemente no,6,259,respuestas,False
+Lima Bellavista,interes,Indecisos,87,258,respuestas,False
+Lima Bellavista,interes,Probablemente sí,79,258,respuestas,False
+Lima Bellavista,interes,Definitivamente sí,42,258,respuestas,False
+Lima Bellavista,interes,Probablemente no,41,258,respuestas,False
+Lima Bellavista,interes,Definitivamente no,9,258,respuestas,False
+Lima Bellavista,intencion,Probablemente sí,79,258,respuestas,False
+Lima Bellavista,intencion,Indecisos,75,258,respuestas,False
+Lima Bellavista,intencion,Probablemente no,52,258,respuestas,False
+Lima Bellavista,intencion,Definitivamente sí,43,258,respuestas,False
+Lima Bellavista,intencion,Definitivamente no,9,258,respuestas,False
+Lima Comas,interes,Definitivamente sí,125,254,respuestas,False
+Lima Comas,interes,Probablemente sí,96,254,respuestas,False
+Lima Comas,interes,Indecisos,20,254,respuestas,False
+Lima Comas,interes,Probablemente no,9,254,respuestas,False
+Lima Comas,interes,Definitivamente no,4,254,respuestas,False
+Lima Comas,intencion,Probablemente sí,106,253,respuestas,False
+Lima Comas,intencion,Definitivamente sí,96,253,respuestas,False
+Lima Comas,intencion,Indecisos,28,253,respuestas,False
+Lima Comas,intencion,Probablemente no,16,253,respuestas,False
+Lima Comas,intencion,Definitivamente no,7,253,respuestas,False
+Arequipa,aceptacion,4,120,264,respuestas,False
+Arequipa,aceptacion,5,89,264,respuestas,False
+Arequipa,aceptacion,3,45,264,respuestas,False
+Arequipa,aceptacion,2,6,264,respuestas,False
+Arequipa,aceptacion,1,4,264,respuestas,False
+Arequipa,diferenciacion,5,101,265,respuestas,False
+Arequipa,diferenciacion,4,94,265,respuestas,False
+Arequipa,diferenciacion,3,50,265,respuestas,False
+Arequipa,diferenciacion,2,16,265,respuestas,False
+Arequipa,diferenciacion,1,4,265,respuestas,False
+Cajamarca,aceptacion,5,119,266,respuestas,False
+Cajamarca,aceptacion,4,106,266,respuestas,False
+Cajamarca,aceptacion,3,34,266,respuestas,False
+Cajamarca,aceptacion,2,4,266,respuestas,False
+Cajamarca,aceptacion,1,3,266,respuestas,False
+Cajamarca,diferenciacion,5,132,266,respuestas,False
+Cajamarca,diferenciacion,4,87,266,respuestas,False
+Cajamarca,diferenciacion,3,38,266,respuestas,False
+Cajamarca,diferenciacion,2,6,266,respuestas,False
+Cajamarca,diferenciacion,1,3,266,respuestas,False
+Chiclayo,aceptacion,5,143,277,respuestas,False
+Chiclayo,aceptacion,4,101,277,respuestas,False
+Chiclayo,aceptacion,3,32,277,respuestas,False
+Chiclayo,aceptacion,2,1,277,respuestas,False
+Chiclayo,diferenciacion,5,119,273,respuestas,False
+Chiclayo,diferenciacion,4,116,273,respuestas,False
+Chiclayo,diferenciacion,3,36,273,respuestas,False
+Chiclayo,diferenciacion,2,2,273,respuestas,False
+Huancayo,aceptacion,4,121,275,respuestas,False
+Huancayo,aceptacion,5,98,275,respuestas,False
+Huancayo,aceptacion,3,45,275,respuestas,False
+Huancayo,aceptacion,2,10,275,respuestas,False
+Huancayo,aceptacion,1,1,275,respuestas,False
+Huancayo,diferenciacion,5,98,275,respuestas,False
+Huancayo,diferenciacion,4,86,275,respuestas,False
+Huancayo,diferenciacion,3,70,275,respuestas,False
+Huancayo,diferenciacion,2,17,275,respuestas,False
+Huancayo,diferenciacion,1,4,275,respuestas,False
+Lima Bellavista,aceptacion,5,84,257,respuestas,False
+Lima Bellavista,aceptacion,4,74,257,respuestas,False
+Lima Bellavista,aceptacion,3,56,257,respuestas,False
+Lima Bellavista,aceptacion,2,39,257,respuestas,False
+Lima Bellavista,aceptacion,1,4,257,respuestas,False
+Lima Bellavista,diferenciacion,4,84,254,respuestas,False
+Lima Bellavista,diferenciacion,5,77,254,respuestas,False
+Lima Bellavista,diferenciacion,3,58,254,respuestas,False
+Lima Bellavista,diferenciacion,2,31,254,respuestas,False
+Lima Bellavista,diferenciacion,1,4,254,respuestas,False
+Lima Comas,aceptacion,5,69,258,respuestas,False
+Lima Comas,aceptacion,4,66,258,respuestas,False
+Lima Comas,aceptacion,2,61,258,respuestas,False
+Lima Comas,aceptacion,3,55,258,respuestas,False
+Lima Comas,aceptacion,1,7,258,respuestas,False
+Lima Comas,diferenciacion,3,69,257,respuestas,False
+Lima Comas,diferenciacion,2,66,257,respuestas,False
+Lima Comas,diferenciacion,5,63,257,respuestas,False
+Lima Comas,diferenciacion,4,53,257,respuestas,False
+Lima Comas,diferenciacion,1,6,257,respuestas,False

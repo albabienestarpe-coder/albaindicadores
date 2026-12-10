@@ -1,0 +1,43 @@
+.skeleton {
+  background: linear-gradient(110deg, #f0ebf6 8%, #f8f5fc 18%, #f0ebf6 33%);
+  background-size: 200% 100%;
+  animation: shimmer 1.6s linear infinite;
+  border-radius: 12px;
+}
+.skeleton.metric {
+  height: 148px;
+  border: 0;
+}
+.skeleton-chart {
+  height: 380px;
+}
+.chart-card,
+.metric,
+.insight-banner,
+.parameter-panel {
+  animation: appear 350ms var(--ease) both;
+}
+@keyframes shimmer {
+  to {
+    background-position-x: -200%;
+  }
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

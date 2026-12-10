@@ -1,0 +1,43 @@
+:root {
+  --pink: #f4a8d4;
+  --pink-light: #fce7f3;
+  --lavender: #c4b5fd;
+  --violet: #8b5cf6;
+  --violet-dark: #6d28d9;
+  --mint: #a7e8d8;
+  --yellow: #fde68a;
+  --blue: #bfdbfe;
+  --background: #faf9fc;
+  --surface: #ffffff;
+  --text: #181528;
+  --muted: #737083;
+  --border: #edeaf2;
+  --violet-tint: #f2edfe;
+  --mint-tint: #edfaf5;
+  --yellow-tint: #fff9e7;
+  --pink-tint: #fef0f7;
+  --green-text: #28735e;
+  --pink-text: #a7497c;
+  --amber-text: #8e6a15;
+  --danger: #a3314c;
+  --font: "Inter", "Segoe UI", Arial, sans-serif;
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 4px 22px #30204604;
+  --sidebar: 255px;
+  --sidebar-small: 78px;
+  --header-height: 74px;
+  --page-padding: 40px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --motion: 180ms;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* CSS media queries use the matching literal thresholds in responsive.css:
+     wide: 1600px; tablet: 1200px; compact: 900px; mobile: 640px. */
+}

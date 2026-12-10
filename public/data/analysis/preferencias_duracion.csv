@@ -1,0 +1,31 @@
+ciudad,grupo,categoria,conteo,base,unidad,seleccion_multiple
+Arequipa,duracion,20 minutos,106,265,respuestas,False
+Arequipa,duracion,15 minutos,79,265,respuestas,False
+Arequipa,duracion,30 minutos,64,265,respuestas,False
+Arequipa,duracion,40 minutos,11,265,respuestas,False
+Arequipa,duracion,Más de 40 minutos.,5,265,respuestas,False
+Cajamarca,duracion,15 minutos,96,272,respuestas,False
+Cajamarca,duracion,20 minutos,76,272,respuestas,False
+Cajamarca,duracion,30 minutos,67,272,respuestas,False
+Cajamarca,duracion,Más de 40 minutos.,25,272,respuestas,False
+Cajamarca,duracion,40 minutos,8,272,respuestas,False
+Chiclayo,duracion,20 minutos,147,257,respuestas,False
+Chiclayo,duracion,15 minutos,74,257,respuestas,False
+Chiclayo,duracion,30 minutos,31,257,respuestas,False
+Chiclayo,duracion,40 minutos,3,257,respuestas,False
+Chiclayo,duracion,Más de 40 minutos.,2,257,respuestas,False
+Huancayo,duracion,15 minutos,107,258,respuestas,False
+Huancayo,duracion,20 minutos,72,258,respuestas,False
+Huancayo,duracion,30 minutos,59,258,respuestas,False
+Huancayo,duracion,Más de 40 minutos.,17,258,respuestas,False
+Huancayo,duracion,40 minutos,3,258,respuestas,False
+Lima Bellavista,duracion,30 minutos,79,259,respuestas,False
+Lima Bellavista,duracion,20 minutos,76,259,respuestas,False
+Lima Bellavista,duracion,40 minutos,50,259,respuestas,False
+Lima Bellavista,duracion,15 minutos,38,259,respuestas,False
+Lima Bellavista,duracion,Más de 40 minutos.,16,259,respuestas,False
+Lima Comas,duracion,20 minutos,91,251,respuestas,False
+Lima Comas,duracion,15 minutos,86,251,respuestas,False
+Lima Comas,duracion,30 minutos,51,251,respuestas,False
+Lima Comas,duracion,40 minutos,15,251,respuestas,False
+Lima Comas,duracion,Más de 40 minutos.,8,251,respuestas,False
