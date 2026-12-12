@@ -24,5 +24,5 @@ export default async function Page({
 }) {
   const { section } = await params;
   if (!strategyPages.some(([s]) => s === section)) notFound();
-  return <Dashboard module="informe" section={section} />;
+  return <Dashboard section={section} />;
 }

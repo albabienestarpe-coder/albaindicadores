@@ -1,7 +1,0 @@
-﻿mall_id,modulo_id,fecha_original,circulacion,publico,permanencia,descanso,visibilidad,acceso,iluminacion,ventilacion,comodidad,sillones_estimados,limitaciones,estado
-ARE,M-952,2026-12-03/05,media zona comidas; variable modulo,adultos y familias,constante,no calificado,alta,alta,adecuada,regular,media,,ruido; explorar otros niveles,confirmar
-BEL,M-1224,2026-12-02/03,alta,adultos y jovenes,importante,no calificado,alta,alta,adecuada,adecuada,,,activacion temporal; competencia a un modulo,observado
-COM,M-2048,,alta,adultos familias jovenes,alta,frecuente,,alta,adecuada,adecuada,alta,,fecha pendiente; area discrepante,confirmar
-CHI,M-01,2026-12-03,media por la manana,mixto,alta,ocasional,alta,alta,adecuada,adecuada,baja,4,privacidad limitada; capacidad estimada,observado
-CAJ,,2026-11-30,baja por la manana,jovenes UPN,media,ocasional,media,alta,adecuada,adecuada,media,,guia dice ciudad Chiclayo; validar identidad,confirmar
-HUA,,2026-12-06,alta,mixto,alta,frecuente/ocasional,alta,alta,adecuada,adecuada,media,,ruido y privacidad; modulo no confirmado,observado

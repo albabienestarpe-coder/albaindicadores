@@ -1,9 +1,0 @@
-﻿mall_id,modulo_id,renta_minima_pen,renta_variable_pct,gasto_comun_pct,fondo_promocion_pct,rentas_anuales,incremento_anual_pct,ipc_periodo,contrato_anios,pie_ingreso_meses,garantia_fianza_meses,garantia_deposito_meses,revision_pen,incluye_igv,vigencia_dias,pagina_propuesta,estado
-ARE,M-952,7500,8.5,10,10,13,5,trimestral,2,2,3,4,1000,no,7,12,cotizacion_no_confirmada
-BEL,M-1224,7500,8.5,10,10,13,5,trimestral,2,2,3,4,1000,no,7,19,cotizacion_no_confirmada
-CHI,M-01,5500,8.5,10,10,13,5,trimestral,2,2,3,4,1000,no,7,24,cotizacion_no_confirmada
-CAJ,M-03,2500,8.5,10,10,13,5,trimestral,2,2,3,4,1000,no,7,28,cotizacion_no_confirmada
-CAJ,M-08A,3400,8.5,10,10,13,5,trimestral,2,2,3,4,1000,no,7,30,cotizacion_no_confirmada
-COM,M-2048,8500,8.5,10,10,13,5,trimestral,2,2,3,4,1000,no,7,40,cotizacion_no_confirmada
-HUA,MM-07,8500,8.5,10,10,13,5,trimestral,2,2,3,4,1000,no,7,50,cotizacion_no_confirmada
-TRU,MM-03A,5500,8.5,10,10,13,5,trimestral,2,2,3,4,1000,no,7,53,cotizacion_no_confirmada

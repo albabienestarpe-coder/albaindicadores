@@ -14,7 +14,7 @@ export function studyRows(
   );
 }
 export const studySites = [
-  ...new Set(studyRows("indicadores_regionales").map((r) => String(r.ciudad))),
+  ...new Set(studyRows("intencion_consumo").map((r) => String(r.ciudad))),
 ].sort();
 export function studyRate(site: string, group = "intencion") {
   const rows = studyRows("intencion_consumo", site, group);

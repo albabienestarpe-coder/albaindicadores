@@ -1,5 +1,4 @@
 id,ruta,version,modo,fuente
-indicadores_regionales,analysis/indicadores_regionales.csv,b38e319bda9b,real,Estudio real de Alba Bienestar - resultados procesados
 intencion_consumo,analysis/intencion_consumo.csv,a9cd93ef531d,real,Estudio real de Alba Bienestar - resultados procesados
 preferencias_precios,analysis/preferencias_precios.csv,a69ceabd68a3,real,Estudio real de Alba Bienestar - resultados procesados
 preferencias_duracion,analysis/preferencias_duracion.csv,300eafce5ec4,real,Estudio real de Alba Bienestar - resultados procesados
@@ -7,9 +6,3 @@ preferencias_paquetes,analysis/preferencias_paquetes.csv,6f1634b15e64,real,Estud
 comportamiento_consumidor,analysis/comportamiento_consumidor.csv,e55983c7b123,real,Estudio real de Alba Bienestar - resultados procesados
 preferencias_diseno,analysis/preferencias_diseno.csv,8e53ce6cfed4,real,Estudio real de Alba Bienestar - resultados procesados
 voz_consumidor,analysis/voz_consumidor.csv,92671b85da19,real,Estudio real de Alba Bienestar - resultados cualitativos exploratorios
-segmentacion,analysis/segmentacion.csv,510423866769,real,Estudio real de Alba Bienestar - resultados procesados
-parametros_regionales,prediction/parametros_regionales.csv,demo-1,demo,Datos ficticios de demostración
-modelos_predictivos,prediction/modelos_predictivos.csv,demo-1,demo,Datos ficticios de demostración
-sensibilidad_precios,prediction/sensibilidad_precios.csv,demo-1,demo,"Datos ficticios de demostración
-"
-voz_consumidor_detalle,analysis/voz_consumidor_detalle.csv,5888a3a2c865,real,Estudio real de Alba Bienestar - resultados cualitativos exploratorios

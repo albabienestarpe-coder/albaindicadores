@@ -26,18 +26,16 @@ test("consulta combinaciones y periodos exactos sin cálculos ni controles finan
     if (r.url().includes(".csv")) csvRequests.push(new URL(r.url()).pathname);
   });
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/prediccion/");
+  await page.goto("/informe/viabilidad/");
   await expect(
     page.getByRole("heading", {
-      name: "Rentabilidad proyectada.",
+      name: "Evaluación de rentabilidad y viabilidad económica.",
       exact: true,
     }),
   ).toBeVisible();
   const view = page.locator(".published-results");
   await expect(view.locator(".metric")).toHaveCount(7);
-  await expect(
-    page.locator('.nav-children a[href^="/prediccion"]'),
-  ).toHaveCount(2);
+  await expect(page.locator(".report-navigation a")).toHaveCount(7);
   await expect(view.locator(".chart-actions")).toHaveCount(0);
   await expect(view.locator('input[type="number"], table')).toHaveCount(0);
   await expect(view.locator(".peru-site-list input")).toHaveCount(6);
@@ -78,10 +76,12 @@ test("consulta combinaciones y periodos exactos sin cálculos ni controles finan
       );
     }
   }
-  expect([...new Set(csvRequests)].sort()).toEqual([
-    "/data/prediction/resultados_paquetes.csv",
-    "/data/prediction/resultados_rentabilidad.csv",
-  ]);
+  expect(
+    csvRequests.some((p) => p.includes("/api/data/") || p.includes("demo")),
+  ).toBe(false);
+  expect(
+    [...new Set(csvRequests)].filter((p) => p.endsWith(".csv")),
+  ).toHaveLength(10);
   await expect(view.locator("canvas")).toHaveCount(5);
   expect(
     await page.evaluate(
@@ -97,19 +97,16 @@ test("consulta combinaciones y periodos exactos sin cálculos ni controles finan
     view.getByText("Selecciona al menos una sede para consultar resultados."),
   ).toBeVisible();
   await expect(view.locator(".metric")).toHaveCount(0);
-  await page.goto("/prediccion/comparativo/");
-  await expect(page.getByLabel("Indicador comparativo")).toBeVisible();
+  await page.goto("/informe/consolidado/");
+  await expect(page.getByLabel("Indicador comparativo")).toHaveCount(0);
   await selectMapSites(page, ["Chiclayo", "Lima Comas"]);
-  await page
-    .getByLabel("Indicador comparativo")
-    .selectOption("recuperacion_meses");
   await expect(
     page.getByRole("heading", {
       name: "Comparativo: Tiempo de recuperación",
       exact: true,
     }),
   ).toBeVisible();
-  await expect(page.locator(".published-results canvas")).toHaveCount(1);
+  await expect(page.locator(".published-results canvas")).toHaveCount(6);
   expect(errors).toEqual([]);
 });
 test("Análisis conserva sus gráficos e Informe conecta los resultados publicados", async ({
@@ -117,9 +114,12 @@ test("Análisis conserva sus gráficos e Informe conecta los resultados publicad
 }) => {
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
-  await page.goto("/analisis/");
+  await page.goto("/informe/comercial/");
   await expect(
-    page.getByRole("heading", { name: "Resumen general.", exact: true }),
+    page.getByRole("heading", {
+      name: "Evaluación de inteligencia comercial.",
+      exact: true,
+    }),
   ).toBeVisible();
   await expect(page.locator("canvas").first()).toBeVisible();
   expect(

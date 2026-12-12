@@ -394,11 +394,10 @@ export function ResultsView({
       <aside className="result-methodology">
         <h3>Sobre esta proyección preliminar</h3>
         <p>
-          Escenario calculado fuera de la aplicación: exposición comercial del
-          10%, captación efectiva del 2% e intención de consumo de las encuestas
-          por sede. Considera seis sillones de S/10,000 por sede; paquetes de
-          S/10, S/15 y S/20 con distribución estimada de 33%, 34% y 33%; y
-          cuatro meses de reserva de liquidez.
+          Resultados calculados fuera de la aplicación. Las tarifas, la
+          inversión, la reserva de liquidez y la recuperación se leen de los CSV
+          actuales. La aplicación no recalcula importes ni suma resultados entre
+          sedes.
         </p>
         <p>
           Los gastos incluyen alquiler y sueldos. No incluyen costos adicionales

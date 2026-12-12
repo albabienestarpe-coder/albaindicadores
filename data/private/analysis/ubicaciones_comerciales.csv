@@ -1,9 +1,0 @@
-﻿mall_id,modulo_id,area_propuesta_m2,largo_m,ancho_m,area_observada_m2,nivel,pagina_propuesta,nota
-ARE,M-952,22.66,5.15,4.4,,-1,12,area calculada
-BEL,M-1224,17.5,5,2.5,17,1,19,dimensiones equivalen a 12.5; validar
-CHI,M-01,12,6,2,,1,24,capacidad observada estimada 4
-CAJ,M-03,10,4,2.5,,,28,sin vinculo confirmado con guia
-CAJ,M-08A,21,7,3,,,30,sin vinculo confirmado con guia
-COM,M-2048,16.2,3,5.4,8,2,40,discrepancia de area
-HUA,MM-07,19,9.5,2,,1,50,guia menciona alternativa 2x4; validar correspondencia
-TRU,MM-03A,22.66,5.15,4.4,,,53,area calculada; sin guia

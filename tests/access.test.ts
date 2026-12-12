@@ -10,7 +10,7 @@ describe("acceso a información comercial", () => {
     vi.stubEnv("ALBA_AUTH_USER", "");
     vi.stubEnv("ALBA_AUTH_PASSWORD", "");
     const request = new NextRequest(
-      "https://alba.example/api/data/prediction/condiciones_comerciales.csv",
+      "https://alba.example/data/prediction/resultados_rentabilidad.csv",
     );
     expect(proxy(request).status).toBe(503);
     vi.stubEnv("ALBA_AUTH_USER", "alba");
@@ -23,15 +23,17 @@ describe("acceso a información comercial", () => {
     });
     expect(proxy(authorized).status).toBe(200);
   });
-  it("los documentos comerciales están fuera de public", () => {
+  it("el informe conserva sus resultados y no contiene las API del simulador anterior", () => {
     expect(
       existsSync("public/data/prediction/condiciones_comerciales.csv"),
     ).toBe(false);
     expect(
-      existsSync("data/private/prediction/condiciones_comerciales.csv"),
+      existsSync("public/data/prediction/resultados_rentabilidad.csv"),
     ).toBe(true);
     expect(existsSync("public/data/analysis/centros_comerciales.csv")).toBe(
       false,
     );
+    expect(existsSync("src/app/api/data/[...path]/route.ts")).toBe(false);
+    expect(existsSync("src/app/api/exchange-rate/route.ts")).toBe(false);
   });
 });

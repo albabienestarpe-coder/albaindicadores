@@ -1,4 +1,4 @@
-import type { Catalog, Cell, Row } from "../../types/data";
+import type { Catalog, Row } from "../../types/data";
 import { filterCity, numberCell } from "../../services/csv";
 export type AnalysisCategory = {
   name: string;
@@ -16,48 +16,6 @@ export type Question = {
   bases: number[];
   multiple: boolean;
 };
-export function optionalNumber(value: Cell | undefined): number | null {
-  if (typeof value === "number" && Number.isFinite(value)) return value;
-  if (typeof value === "string" && /^[-+]?\d+(\.\d+)?$/.test(value.trim()))
-    return Number(value);
-  return null;
-}
-export function metricRow(
-  catalog: Catalog,
-  site: string,
-  id: string,
-): Row | undefined {
-  return catalog.indicadores_regionales?.rows.find(
-    (r) => r.ciudad === site && r.indicador === id,
-  );
-}
-export function metric(
-  catalog: Catalog,
-  site: string,
-  id: string,
-): number | null {
-  return optionalNumber(metricRow(catalog, site, id)?.valor);
-}
-export function analysisSites(catalog: Catalog): string[] {
-  return [
-    ...new Set([
-      ...(catalog.indicadores_regionales?.rows ?? []).map((r) =>
-        String(r.ciudad),
-      ),
-      ...(catalog.centros_comerciales?.rows ?? []).map(
-        (r) =>
-          (
-            ({ BEL: "Lima Bellavista", COM: "Lima Comas" }) as Record<
-              string,
-              string
-            >
-          )[String(r.mall_id)] ?? String(r.ciudad),
-      ),
-    ]),
-  ].sort((a, b) => a.localeCompare(b, "es"));
-}
-/** Shared word prefixes group filter labels only; original identifiers always
- * select independent rows. No location is merged for statistical purposes. */
 export function locationGroups(
   sites: string[],
 ): { city: string; sites: string[] }[] {
@@ -220,28 +178,3 @@ export const groupTitles: Record<string, string> = {
   expectativas: "Expectativas del servicio",
   fidelizacion: "Factores de fidelización",
 };
-export const indicatorTitles: Record<string, string> = {
-  registros: "Registros del estudio",
-  validas: "Respuestas válidas de referencia",
-  interes: "Interés en el servicio",
-  aceptacion: "Intención positiva de consumo",
-  precio: "Precio preferido publicado",
-  duracion: "Duración preferida publicada",
-  aceptacion_concepto: "Aceptación del concepto",
-  registros_concepto: "Registros del concepto",
-};
-export function indicatorValue(row: Row): string {
-  const value = optionalNumber(row.valor);
-  if (value === null)
-    return row.valor === null ? "No disponible" : String(row.valor);
-  const formatted = new Intl.NumberFormat("es-PE", {
-    maximumFractionDigits: 2,
-  }).format(value);
-  return row.unidad === "porcentaje"
-    ? `${formatted} %`
-    : row.unidad === "PEN"
-      ? `S/ ${formatted}`
-      : row.unidad === "minutos"
-        ? `${formatted} min`
-        : `${formatted}${row.unidad === "respuestas" ? " respuestas" : row.unidad ? ` ${row.unidad}` : ""}`;
-}

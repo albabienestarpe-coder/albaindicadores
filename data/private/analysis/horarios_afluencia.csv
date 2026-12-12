@@ -1,9 +1,0 @@
-﻿mall_id,inicio,fin,nota
-ARE,11:00,12:00,mall
-ARE,16:00,20:00,mall
-BEL,12:00,15:00,mall
-BEL,18:00,21:00,fin supera horario declarado
-COM,10:30,,flujo importante desde esta hora
-CHI,15:00,20:00,fin supera horario declarado
-CAJ,15:00,20:00,identidad pendiente; fin supera horario declarado
-HUA,14:00,21:00,mall

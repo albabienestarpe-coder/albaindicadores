@@ -63,47 +63,35 @@ describe("lector de CSV", () => {
       return new Response(fixtureCsv(path));
     });
     const catalog = await loadCatalog();
-    expect(Object.keys(catalog)).toHaveLength(26);
+    expect(Object.keys(catalog)).toHaveLength(9);
     expect(catalog.resultados_rentabilidad.rows).toHaveLength(189);
     expect(catalog.resultados_paquetes.rows).toHaveLength(54);
     const expected = [
       ...new Set(
         parseCsv(
-          readFileSync(
-            "public/data/analysis/indicadores_regionales.csv",
-            "utf8",
-          ),
+          readFileSync("public/data/analysis/intencion_consumo.csv", "utf8"),
         ).map((r) => String(r.ciudad)),
       ),
     ].sort();
-    expect(cities(catalog)).toEqual(
-      [...expected, "Bellavista", "Comas", "Trujillo"].sort(),
-    );
+    expect(cities(catalog)).toEqual(expected);
     expect(cities(catalog)).toContain("Lima Bellavista");
     expect(cities(catalog)).toContain("Lima Comas");
-    expect(catalog.indicadores_regionales.mode).toBe("real");
-    expect(catalog.parametros_regionales.mode).toBe("demo");
+    expect(Object.values(catalog).every((d) => d.mode === "real")).toBe(true);
   });
   it("carga análisis sin leer ni depender de los CSV de predicción", async () => {
     const requested: string[] = [];
     vi.stubGlobal("fetch", async (url: string) => {
       requested.push(url);
-      if (
-        url.includes("/prediction/") &&
-        ![
-          "/api/data/prediction/condiciones_comerciales.csv",
-          "/api/data/prediction/tarifas_propuestas.csv",
-        ].includes(url)
-      )
+      if (url.includes("/prediction/"))
         throw new Error("Predicción fuera de alcance");
       return new Response(fixtureCsv(url));
     });
     const catalog = await loadCatalog("analysis");
-    expect(Object.keys(catalog)).toHaveLength(18);
+    expect(Object.keys(catalog)).toHaveLength(7);
     expect(Object.values(catalog).every((d) => d.mode === "real")).toBe(true);
     expect(
       requested.filter((url) => url.includes("/prediction/")),
-    ).toHaveLength(2);
+    ).toHaveLength(0);
   });
   it("comunica errores HTTP", async () => {
     vi.stubGlobal("fetch", async () => new Response("", { status: 404 }));

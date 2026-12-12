@@ -1,21 +1,3 @@
-export const analysisPages = [
-  ["resumen", "Resumen general"],
-  ["comportamiento", "Comportamiento del consumidor"],
-  ["precios", "Precios y paquetes"],
-  ["intencion", "Intención de consumo"],
-  ["diseno", "Diseño e infraestructura"],
-  ["voz", "Voz del consumidor"],
-  ["centros", "Centros comerciales"],
-  ["ubicaciones", "Evaluación de ubicaciones"],
-  ["competencia", "Análisis de competencia"],
-  ["hipotesis", "Validación de hipótesis"],
-  ["segmentacion", "Segmentación"],
-  ["comparacion", "Comparación regional"],
-] as const;
-export const predictionPages = [
-  ["rentabilidad", "Rentabilidad proyectada"],
-  ["comparativo", "Comparativo de sedes"],
-] as const;
 export const strategyPages = [
   ["resumen", "Objetivo del informe"],
   ["comercial", "Evaluación de inteligencia comercial"],

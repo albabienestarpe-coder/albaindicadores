@@ -3,10 +3,6 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import type { Catalog } from "../src/types/data";
 import { loadCatalog, parseCsv } from "../src/services/csv";
 import {
-  resolveExpenses,
-  blankExpenses,
-} from "../src/features/prediction/expenses";
-import {
   selectionId,
   resultRecord,
   resultSites,
@@ -29,21 +25,6 @@ const catalog: Catalog = Object.fromEntries(
 );
 afterEach(() => vi.unstubAllGlobals());
 describe("resultados publicados sin cálculos financieros", () => {
-  it("conserva la evaluación documental sin imputar cifras cuando falta la fuente histórica", () => {
-    const pending = resolveExpenses(
-      catalog,
-      "ARE",
-      "M-952",
-      blankExpenses(),
-      null,
-    );
-    expect(pending.initial.total).toBeNull();
-    expect(pending.monthly.total).toBeNull();
-    expect(pending.netComplete).toBe(false);
-    expect(pending.missing).toContain(
-      "No hay gastos documentados para esta ubicación.",
-    );
-  });
   it("valida las seis sedes y las 63 combinaciones en tres periodos", () => {
     expect(() => validateResults(catalog)).not.toThrow();
     expect(resultSites(catalog).map((s) => s.name)).toEqual([
@@ -89,12 +70,13 @@ describe("resultados publicados sin cálculos financieros", () => {
     expect(
       resultRecord(published, ["3", "5"], "mes")?.ganancia_operativa_pen,
     ).toBe(-42.13);
+    const reference = resultRecord(catalog, ["1"], "mes")!;
     for (const [period] of periods) {
       const r = resultRecord(catalog, ["1"], period)!;
-      expect(r.capital_inicial_pen).toBe(110800);
-      expect(r.reserva_liquidez_pen).toBe(40800);
-      expect(r.recuperacion_meses).toBe(16.16);
-      expect(r.recuperacion_dias).toBe(485);
+      expect(r.capital_inicial_pen).toBe(reference.capital_inicial_pen);
+      expect(r.reserva_liquidez_pen).toBe(reference.reserva_liquidez_pen);
+      expect(r.recuperacion_meses).toBe(reference.recuperacion_meses);
+      expect(r.recuperacion_dias).toBe(reference.recuperacion_dias);
     }
   });
   it("filtra paquetes por sede y periodo sin cambiar sus cifras", () => {

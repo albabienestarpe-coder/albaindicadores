@@ -1,55 +1,55 @@
 sede_id,sede,periodo,paquete,precio_pen,duracion_min,participacion_pct,sesiones,ingresos_pen
-1,Arequipa,dia,Calma,10,15,33,12.5066,125.07
+1,Arequipa,dia,Calma,12,15,33,12.5066,125.07
 1,Arequipa,dia,Conexión,15,20,34,12.8856,193.28
 1,Arequipa,dia,Alba,20,30,33,12.5066,250.13
-1,Arequipa,mes,Calma,10,15,33,375.1992,3751.99
+1,Arequipa,mes,Calma,12,15,33,375.1992,3751.99
 1,Arequipa,mes,Conexión,15,20,34,386.5689,5798.53
 1,Arequipa,mes,Alba,20,30,33,375.1992,7503.98
-1,Arequipa,anio,Calma,10,15,33,4502.391,45023.91
+1,Arequipa,anio,Calma,12,15,33,4502.391,45023.91
 1,Arequipa,anio,Conexión,15,20,34,4638.8271,69582.41
 1,Arequipa,anio,Alba,20,30,33,4502.391,90047.82
-2,Cajamarca,dia,Calma,10,15,33,5.236,52.36
+2,Cajamarca,dia,Calma,12,15,33,5.236,52.36
 2,Cajamarca,dia,Conexión,15,20,34,5.3947,80.92
 2,Cajamarca,dia,Alba,20,30,33,5.236,104.72
-2,Cajamarca,mes,Calma,10,15,33,157.08,1570.8
+2,Cajamarca,mes,Calma,12,15,33,157.08,1570.8
 2,Cajamarca,mes,Conexión,15,20,34,161.84,2427.6
 2,Cajamarca,mes,Alba,20,30,33,157.08,3141.6
-2,Cajamarca,anio,Calma,10,15,33,1884.96,18849.6
+2,Cajamarca,anio,Calma,12,15,33,1884.96,18849.6
 2,Cajamarca,anio,Conexión,15,20,34,1942.08,29131.2
 2,Cajamarca,anio,Alba,20,30,33,1884.96,37699.2
-3,Chiclayo,dia,Calma,10,15,33,10.9572,109.57
+3,Chiclayo,dia,Calma,12,15,33,10.9572,109.57
 3,Chiclayo,dia,Conexión,15,20,34,11.2892,169.34
 3,Chiclayo,dia,Alba,20,30,33,10.9572,219.14
-3,Chiclayo,mes,Calma,10,15,33,328.716,3287.16
+3,Chiclayo,mes,Calma,12,15,33,328.716,3287.16
 3,Chiclayo,mes,Conexión,15,20,34,338.677,5080.16
 3,Chiclayo,mes,Alba,20,30,33,328.716,6574.32
-3,Chiclayo,anio,Calma,10,15,33,3944.5914,39445.91
+3,Chiclayo,anio,Calma,12,15,33,3944.5914,39445.91
 3,Chiclayo,anio,Conexión,15,20,34,4064.1245,60961.87
 3,Chiclayo,anio,Alba,20,30,33,3944.5914,78891.83
-4,Huancayo,dia,Calma,10,15,33,10.5986,105.99
+4,Huancayo,dia,Calma,12,15,33,10.5986,105.99
 4,Huancayo,dia,Conexión,15,20,34,10.9198,163.8
 4,Huancayo,dia,Alba,20,30,33,10.5986,211.97
-4,Huancayo,mes,Calma,10,15,33,317.9595,3179.59
+4,Huancayo,mes,Calma,12,15,33,317.9595,3179.59
 4,Huancayo,mes,Conexión,15,20,34,327.5946,4913.92
 4,Huancayo,mes,Alba,20,30,33,317.9595,6359.19
-4,Huancayo,anio,Calma,10,15,33,3815.5135,38155.14
+4,Huancayo,anio,Calma,12,15,33,3815.5135,38155.14
 4,Huancayo,anio,Conexión,15,20,34,3931.1351,58967.03
 4,Huancayo,anio,Alba,20,30,33,3815.5135,76310.27
-5,Lima Comas,dia,Calma,10,15,33,20.9319,209.32
+5,Lima Comas,dia,Calma,12,15,33,20.9319,209.32
 5,Lima Comas,dia,Conexión,15,20,34,21.5662,323.49
 5,Lima Comas,dia,Alba,20,30,33,20.9319,418.64
-5,Lima Comas,mes,Calma,10,15,33,627.9565,6279.57
+5,Lima Comas,mes,Calma,12,15,33,627.9565,6279.57
 5,Lima Comas,mes,Conexión,15,20,34,646.9855,9704.78
 5,Lima Comas,mes,Alba,20,30,33,627.9565,12559.13
-5,Lima Comas,anio,Calma,10,15,33,7535.4783,75354.78
+5,Lima Comas,anio,Calma,12,15,33,7535.4783,75354.78
 5,Lima Comas,anio,Conexión,15,20,34,7763.8261,116457.39
 5,Lima Comas,anio,Alba,20,30,33,7535.4783,150709.57
-6,Lima Bellavista,dia,Calma,10,15,33,10.3164,103.16
+6,Lima Bellavista,dia,Calma,12,15,33,10.3164,103.16
 6,Lima Bellavista,dia,Conexión,15,20,34,10.629,159.44
 6,Lima Bellavista,dia,Alba,20,30,33,10.3164,206.33
-6,Lima Bellavista,mes,Calma,10,15,33,309.4922,3094.92
+6,Lima Bellavista,mes,Calma,12,15,33,309.4922,3094.92
 6,Lima Bellavista,mes,Conexión,15,20,34,318.8708,4783.06
 6,Lima Bellavista,mes,Alba,20,30,33,309.4922,6189.84
-6,Lima Bellavista,anio,Calma,10,15,33,3713.907,37139.07
+6,Lima Bellavista,anio,Calma,12,15,33,3713.907,37139.07
 6,Lima Bellavista,anio,Conexión,15,20,34,3826.4496,57396.74
 6,Lima Bellavista,anio,Alba,20,30,33,3713.907,74278.14

@@ -3,34 +3,16 @@ import {
   resultSchemas,
   validateResults,
 } from "../../features/prediction/results";
-import { csvUrl } from "./paths";
-import { loadCommercial } from "../../features/analysis/commercialLoader";
-import { defaults } from "../../utils/financial/engine";
 import type { Catalog, Cell, Row } from "../../types/data";
-
-const schemas: Record<string, string[]> = {
-  preferencias_paquetes: [
-    "ciudad",
-    "categoria",
-    "conteo",
-    "base",
-    "precio",
-    "duracion",
-  ],
-  indicadores_regionales: ["ciudad", "indicador", "valor", "unidad"],
-  parametros_regionales: [
-    "ciudad",
-    "centro_comercial",
-    "visitantes_diarios",
-    "transeuntes_diarios",
-    "conversion",
-  ],
-  modelos_predictivos: ["ciudad", "modelo", "estado"],
-  sensibilidad_precios: ["ciudad", "precio_referencia", "elasticidad"],
-  comportamiento_consumidor: ["ciudad", "grupo", "categoria", "conteo", "base"],
-  preferencias_diseno: ["ciudad", "grupo", "categoria", "conteo", "base"],
-  voz_consumidor: ["ciudad", "grupo", "categoria", "conteo", "base"],
-};
+export const surveyDatasets = [
+  "intencion_consumo",
+  "preferencias_precios",
+  "preferencias_duracion",
+  "preferencias_paquetes",
+  "comportamiento_consumidor",
+  "preferencias_diseno",
+  "voz_consumidor",
+];
 export function parseCsv(text: string, required: string[] = []): Row[] {
   if (!text.trim()) throw new Error("El archivo CSV está vacío.");
   const result = Papa.parse<Row>(text.replace(/^\uFEFF/, ""), {
@@ -105,6 +87,7 @@ async function read(path: string): Promise<string> {
     throw new Error(`No pudimos leer ${path} (${response.status}).`);
   return response.text();
 }
+
 export type CatalogScope = "all" | "analysis" | "prediction";
 export async function loadCatalog(
   scope: CatalogScope = "all",
@@ -117,100 +100,54 @@ export async function loadCatalog(
     "modo",
     "fuente",
   ]);
-  const seen = new Set<string>();
-  const datasets = await Promise.all(
-    manifest
-      // Response text is loaded on demand only by Voz del consumidor.
-      .filter(
-        (m) =>
-          m.id !== "voz_consumidor_detalle" &&
-          (scope === "all" || String(m.ruta).startsWith("analysis/")),
-      )
-      .map(async (m) => {
-        const id = String(m.id);
-        if (seen.has(id))
-          throw new Error(`Identificador duplicado en catálogo: ${id}.`);
-        seen.add(id);
-        const path = String(m.ruta);
-        if (!/^(analysis|prediction)\/[a-z0-9_-]+\.csv$/.test(path))
-          throw new Error("Ruta de CSV no permitida.");
-        if (m.modo !== "demo" && m.modo !== "real")
-          throw new Error("El modo del catálogo debe ser demo o real.");
-        const required = schemas[id] ?? [
-          "ciudad",
-          "categoria",
-          "conteo",
-          "base",
-        ];
-        const rows = parseCsv(
-          await read(
-            `${csvUrl(path)}?v=${encodeURIComponent(String(m.version))}`,
-          ),
-          required,
-        );
-        rows.forEach((row) => {
-          if (!row.ciudad || typeof row.ciudad !== "string")
-            throw new Error(`${id}: ciudad vacía.`);
-          if ("conteo" in row) {
-            const count = numberCell(row.conteo),
-              base = numberCell(row.base);
-            if (count < 0 || base <= 0 || count > base)
-              throw new Error(`${id}: conteo o base fuera de rango.`);
-          }
-          if (id === "indicadores_regionales") {
-            const value = row.valor;
-            if (
-              typeof value === "number" &&
-              (!Number.isFinite(value) ||
-                value < 0 ||
-                (row.unidad === "porcentaje" && value > 100))
-            )
-              throw new Error(`${id}: indicador fuera de rango.`);
-          }
-          if (id === "parametros_regionales") {
-            Object.keys(defaults).forEach((key) => {
-              if (row[key] !== null && row[key] !== undefined)
-                numberCell(row[key]);
-            });
-            const visitors = numberCell(row.visitantes_diarios),
-              passers = numberCell(row.transeuntes_diarios),
-              conversion = numberCell(row.conversion);
-            if (
-              visitors < 0 ||
-              passers < 0 ||
-              passers > visitors ||
-              conversion < 0 ||
-              conversion > 100 ||
-              !row.centro_comercial
-            )
-              throw new Error(
-                `${id}: revisa visitantes, centro comercial y conversión.`,
-              );
-          }
-          if (id === "sensibilidad_precios") {
-            if (
-              numberCell(row.precio_referencia) <= 0 ||
-              (row.elasticidad !== null &&
-                (numberCell(row.elasticidad) < -5 ||
-                  numberCell(row.elasticidad) > 0))
-            )
-              throw new Error(`${id}: sensibilidad inválida.`);
-          }
-        });
-        return [
-          id,
-          {
-            id,
-            version: String(m.version),
-            mode: m.modo,
-            source: String(m.fuente),
-            rows,
-          },
-        ] as const;
-      }),
+  const selected = manifest.filter((m) =>
+    surveyDatasets.includes(String(m.id)),
   );
-  const catalog = Object.fromEntries(datasets);
-  Object.assign(catalog, await loadCommercial(scope === "all"));
+  if (
+    selected.length !== surveyDatasets.length ||
+    new Set(selected.map((m) => m.id)).size !== surveyDatasets.length
+  )
+    throw new Error(
+      "El manifiesto del estudio debe contener las siete fuentes de encuestas actuales.",
+    );
+  const entries = await Promise.all(
+    selected.map(async (m) => {
+      const id = String(m.id),
+        path = String(m.ruta);
+      if (path !== "analysis/" + id + ".csv" || m.modo !== "real")
+        throw new Error("Fuente de encuesta no permitida: " + id);
+      const rows = parseCsv(await read("/data/" + path), [
+        "ciudad",
+        "grupo",
+        "categoria",
+        "conteo",
+        "base",
+      ]);
+      for (const row of rows) {
+        const count = numberCell(row.conteo),
+          base = numberCell(row.base);
+        if (
+          typeof row.ciudad !== "string" ||
+          !row.ciudad ||
+          count < 0 ||
+          base <= 0 ||
+          count > base
+        )
+          throw new Error("Conteo o base no valido en " + id);
+      }
+      return [
+        id,
+        {
+          id,
+          version: String(m.version),
+          mode: "real" as const,
+          source: String(m.fuente),
+          rows,
+        },
+      ] as const;
+    }),
+  );
+  const catalog = Object.fromEntries(entries);
   if (scope === "all") Object.assign(catalog, await loadResults());
   return catalog;
 }

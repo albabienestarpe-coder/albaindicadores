@@ -1,6 +1,0 @@
-﻿parametro,valor,unidad,estado,fuente
-costo_sillon,8000,USD,estimado,Canvas p12
-sillones_totales,14,unidad,planificado,Canvas p2
-sillones_isla,7,unidad,planificado,Canvas p2
-islas,2,unidad,planificado,Canvas p2
-reserva_costos_fijos,3,meses,recomendado,Canvas p17

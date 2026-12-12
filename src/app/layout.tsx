@@ -7,7 +7,7 @@ export const metadata: Metadata = {
     template: "%s | Alba Bienestar",
   },
   description:
-    "Análisis de estudios de mercado y simulación comercial para decisiones de bienestar con más contexto.",
+    "Estudio de mercado, preferencias por sede y resultados económicos precalculados de Alba Bienestar.",
   robots: { index: false, follow: false },
   openGraph: {
     title: "Alba Bienestar — Inteligencia comercial",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
     title: "Alba Bienestar",
-    description: "Análisis y simulación comercial.",
+    description: "Estudio de mercado y resultados por sede.",
   },
 };
 export default function RootLayout({

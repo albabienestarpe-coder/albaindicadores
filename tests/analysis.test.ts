@@ -1,15 +1,11 @@
 import { describe, it, expect } from "vitest";
 import type { Catalog, Row } from "../src/types/data";
 import {
-  analysisSites,
   baseLabel,
   groupTitles,
   humanize,
-  indicatorValue,
   isPositive,
   locationGroups,
-  metric,
-  optionalNumber,
   preferred,
   question,
   questions,
@@ -154,25 +150,9 @@ describe("adaptador del estudio real", () => {
     expect(q.data).toHaveLength(2);
     expect(q.data[0].value).toBe(90);
     expect(preferred(q)).toContain("Más de 40");
-    expect(optionalNumber(q.rows[0].precio)).toBeNull();
-    expect(optionalNumber("Más de S/ 40")).toBeNull();
-    expect(optionalNumber(0)).toBe(0);
-    expect(
-      indicatorValue({
-        indicador: "precio",
-        valor: "Precio abierto",
-        unidad: "PEN",
-      }),
-    ).toBe("Precio abierto");
-    expect(
-      metric(
-        dataset("indicadores_regionales", [
-          { ciudad: "Sede", indicador: "precio", valor: null, unidad: "PEN" },
-        ]),
-        "Sede",
-        "precio",
-      ),
-    ).toBeNull();
+    expect(q.rows[0].precio).toBeNull();
+    expect(q.rows[0].duracion).toBeNull();
+    expect(q.rows[1].precio).toBe("abierto");
   });
   it("identifica opciones ambiguas sin redistribuir su conteo", () => {
     const q = question(
@@ -255,13 +235,12 @@ describe("adaptador del estudio real", () => {
     );
     expect(rate(q, isPositive)).toBeNull();
   });
-  it("mantiene sedes independientes y descubre filtros sin nombres fijos", () => {
-    const catalog = dataset("indicadores_regionales", [
-      { ciudad: "Lima Bellavista", indicador: "registros", valor: 265 },
-      { ciudad: "Lima Comas", indicador: "registros", valor: 255 },
-      { ciudad: "Ciudad con espacios", indicador: "registros", valor: 10 },
+  it("mantiene las dos sedes de Lima independientes", () => {
+    const groups = locationGroups([
+      "Lima Bellavista",
+      "Lima Comas",
+      "Ciudad con espacios",
     ]);
-    const groups = locationGroups(analysisSites(catalog));
     expect(groups.find((g) => g.city === "Lima")?.sites).toEqual([
       "Lima Bellavista",
       "Lima Comas",
@@ -269,26 +248,5 @@ describe("adaptador del estudio real", () => {
     expect(groups.find((g) => g.city === "Ciudad con espacios")?.sites).toEqual(
       ["Ciudad con espacios"],
     );
-    expect(metric(catalog, "Lima Bellavista", "registros")).toBe(265);
-    expect(metric(catalog, "Lima Comas", "registros")).toBe(255);
-    expect(locationGroups(["Región Norte", "Región Sur"])).toEqual([
-      { city: "Región", sites: ["Región Norte", "Región Sur"] },
-    ]);
-  });
-  it("presenta indicadores adicionales sin una lista cerrada", () => {
-    expect(
-      indicatorValue({
-        indicador: "indice_nuevo",
-        valor: 2.75,
-        unidad: "puntos",
-      }),
-    ).toBe("2.75 puntos");
-    expect(
-      indicatorValue({
-        indicador: "faltante",
-        valor: null,
-        unidad: "porcentaje",
-      }),
-    ).toBe("No disponible");
   });
 });
