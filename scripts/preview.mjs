@@ -1,4 +1,4 @@
-// Production preview binds only to loopback. Hosted servers require credentials.
+// Production preview binds only to loopback.
 import { spawn } from "node:child_process";
 const child = spawn(
   process.execPath,
@@ -10,7 +10,7 @@ const child = spawn(
     "--port",
     process.env.PORT ?? "3000",
   ],
-  { stdio: "inherit", env: { ...process.env, ALBA_LOCAL_ONLY: "1" } },
+  { stdio: "inherit", env: process.env },
 );
 for (const signal of ["SIGINT", "SIGTERM"])
   process.on(signal, () => child.kill(signal));

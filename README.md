@@ -1,4 +1,4 @@
-﻿# Alba Bienestar · estudio de mercado
+# Alba Bienestar · estudio de mercado
 
 Aplicación del informe actual de Alba Bienestar. Conserva el objetivo, las evaluaciones del estudio, la comparación de indicadores, los resultados financieros precalculados y los resultados por paquete. No utiliza bases de datos ni motores de simulación financiera.
 
@@ -48,15 +48,13 @@ npm run build
 
 Las pruebas de navegador usan Edge instalado en Windows. Se verifican escritorio, tablet y móvil.
 
-## Acceso privado y publicación
+## Publicación
 
-En el alojamiento configura `ALBA_AUTH_USER` y `ALBA_AUTH_PASSWORD` como secretos, usa HTTPS y ejecuta Next.js en producción. Sin ambos secretos el servidor responde 503; sin credenciales válidas responde 401. Nunca actives `ALBA_LOCAL_ONLY` en un servidor accesible por red. No subas contraseñas al repositorio.
-
-`npm start` es un lanzador local y no es el comando de publicación. Consulta [publicación privada](docs/update-and-deploy.md).
+El informe y sus CSV son públicos, sin usuario ni contraseña. Vercel publica desde main con npm run build. No se requieren variables de autenticación.
 
 ## Documentación
 
 - [CSV y columnas vigentes](docs/csv-schema.md).
 - [Cómo se muestran los resultados](docs/commercial-prediction.md).
-- [Publicación privada](docs/update-and-deploy.md).
+- [Publicación](docs/update-and-deploy.md).
 - [Fuentes del mapa](docs/map-sources.md).
