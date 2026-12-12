@@ -1,3 +1,4 @@
+import { fixtureCsv } from "./helpers/catalog";
 import { describe, it, expect, vi, afterEach } from "vitest";
 import { readFileSync } from "node:fs";
 import {
@@ -59,10 +60,12 @@ describe("lector de CSV", () => {
   it("carga los archivos publicados y conserva todas las sedes", async () => {
     vi.stubGlobal("fetch", async (url: string) => {
       const path = url.split("?")[0];
-      return new Response(readFileSync(`public${path}`, "utf8"));
+      return new Response(fixtureCsv(path));
     });
     const catalog = await loadCatalog();
-    expect(Object.keys(catalog)).toHaveLength(12);
+    expect(Object.keys(catalog)).toHaveLength(26);
+    expect(catalog.resultados_rentabilidad.rows).toHaveLength(189);
+    expect(catalog.resultados_paquetes.rows).toHaveLength(54);
     const expected = [
       ...new Set(
         parseCsv(
@@ -73,7 +76,9 @@ describe("lector de CSV", () => {
         ).map((r) => String(r.ciudad)),
       ),
     ].sort();
-    expect(cities(catalog)).toEqual(expected);
+    expect(cities(catalog)).toEqual(
+      [...expected, "Bellavista", "Comas", "Trujillo"].sort(),
+    );
     expect(cities(catalog)).toContain("Lima Bellavista");
     expect(cities(catalog)).toContain("Lima Comas");
     expect(catalog.indicadores_regionales.mode).toBe("real");
@@ -83,14 +88,22 @@ describe("lector de CSV", () => {
     const requested: string[] = [];
     vi.stubGlobal("fetch", async (url: string) => {
       requested.push(url);
-      if (url.includes("/prediction/"))
+      if (
+        url.includes("/prediction/") &&
+        ![
+          "/api/data/prediction/condiciones_comerciales.csv",
+          "/api/data/prediction/tarifas_propuestas.csv",
+        ].includes(url)
+      )
         throw new Error("Predicción fuera de alcance");
-      return new Response(readFileSync(`public${url.split("?")[0]}`, "utf8"));
+      return new Response(fixtureCsv(url));
     });
     const catalog = await loadCatalog("analysis");
-    expect(Object.keys(catalog)).toHaveLength(9);
+    expect(Object.keys(catalog)).toHaveLength(18);
     expect(Object.values(catalog).every((d) => d.mode === "real")).toBe(true);
-    expect(requested.some((url) => url.includes("/prediction/"))).toBe(false);
+    expect(
+      requested.filter((url) => url.includes("/prediction/")),
+    ).toHaveLength(2);
   });
   it("comunica errores HTTP", async () => {
     vi.stubGlobal("fetch", async () => new Response("", { status: 404 }));

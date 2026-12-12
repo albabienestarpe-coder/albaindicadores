@@ -3,6 +3,7 @@ import {
   indicatorQuestions,
   analysisIndicatorHelp,
 } from "../../config/indicatorHelp";
+import { CommercialRegional } from "./Commercial";
 import { useState } from "react";
 import { Info } from "lucide-react";
 import type { Catalog } from "../../types/data";
@@ -11,6 +12,7 @@ import { Empty } from "../../components/common/Empty";
 import { bars } from "../../components/charts/options";
 import { PeruSelector } from "./PeruSelector";
 import { QuestionChart } from "./QuestionChart";
+import { isHighConceptRating } from "./studySummary";
 import {
   analysisSites,
   groupTitles,
@@ -51,7 +53,7 @@ export function Regional({ catalog }: { catalog: Catalog }) {
       ? rate(
           q,
           criterion === "aceptacion_concepto"
-            ? (name) => ["4", "5"].includes(name)
+            ? isHighConceptRating
             : isPositive,
         )
       : optionalNumber(row?.valor);
@@ -65,6 +67,7 @@ export function Regional({ catalog }: { catalog: Catalog }) {
   return (
     <>
       <PeruSelector sites={sites} selected={selected} onChange={setSelected} />
+      <CommercialRegional catalog={catalog} selected={selected} />
       <div className="comparison-controls">
         <label className="select-field">
           Indicador

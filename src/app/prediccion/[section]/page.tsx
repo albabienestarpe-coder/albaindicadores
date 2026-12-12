@@ -2,9 +2,7 @@ import { notFound } from "next/navigation";
 import { Dashboard } from "@/components/layout/Dashboard";
 import { predictionPages } from "@/config/navigation";
 export function generateStaticParams() {
-  return predictionPages
-    .filter(([s]) => s !== "resumen")
-    .map(([section]) => ({ section }));
+  return predictionPages.map(([section]) => ({ section }));
 }
 export async function generateMetadata({
   params,

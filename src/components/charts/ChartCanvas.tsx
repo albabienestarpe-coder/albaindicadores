@@ -1,7 +1,16 @@
 "use client";
 import { useEffect, useRef } from "react";
 import * as echarts from "echarts/core";
-import { BarChart, PieChart, LineChart, HeatmapChart } from "echarts/charts";
+import {
+  BarChart,
+  PieChart,
+  LineChart,
+  HeatmapChart,
+  ScatterChart,
+  GaugeChart,
+  FunnelChart,
+  TreemapChart,
+} from "echarts/charts";
 import {
   GridComponent,
   TooltipComponent,
@@ -10,6 +19,7 @@ import {
   GraphicComponent,
   VisualMapComponent,
   TimelineComponent,
+  MarkLineComponent,
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
 import type { EChartsCoreOption } from "echarts/core";
@@ -18,6 +28,10 @@ echarts.use([
   PieChart,
   LineChart,
   HeatmapChart,
+  ScatterChart,
+  GaugeChart,
+  FunnelChart,
+  TreemapChart,
   GridComponent,
   TooltipComponent,
   LegendComponent,
@@ -25,6 +39,7 @@ echarts.use([
   GraphicComponent,
   VisualMapComponent,
   TimelineComponent,
+  MarkLineComponent,
   CanvasRenderer,
 ]);
 export default function ChartCanvas({
@@ -37,19 +52,37 @@ export default function ChartCanvas({
   onReady?: (chart: echarts.EChartsType | null) => void;
 }) {
   const element = useRef<HTMLDivElement>(null);
+  const instance = useRef<echarts.EChartsType | null>(null);
   useEffect(() => {
     if (!element.current) return;
     const chart = echarts.init(element.current, null, { renderer: "canvas" });
-    chart.setOption(option);
-    onReady?.(chart);
+    instance.current = chart;
     const resize = new ResizeObserver(() => chart.resize());
     resize.observe(element.current);
     return () => {
       resize.disconnect();
-      onReady?.(null);
+      instance.current = null;
       chart.dispose();
     };
-  }, [option, onReady]);
+  }, []);
+  useEffect(() => {
+    instance.current?.setOption(
+      {
+        animationDurationUpdate: 400,
+        ...option,
+        animation: !window.matchMedia("(prefers-reduced-motion: reduce)")
+          .matches,
+      },
+      { notMerge: true },
+    );
+  }, [option]);
+  useEffect(() => {
+    onReady?.(instance.current);
+    return () => {
+      instance.current?.off("click");
+      onReady?.(null);
+    };
+  }, [onReady]);
   return (
     <div ref={element} className="chart-canvas" role="img" aria-label={label} />
   );

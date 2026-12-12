@@ -9,6 +9,9 @@
 @import "./voice.css";
 @import "./design.css";
 @import "./map.css";
+@import "./commercial.css";
+@import "./simulator.css";
+@import "./strategy.css";
 * {
   box-sizing: border-box;
 }

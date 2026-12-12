@@ -21,6 +21,8 @@ export const analysisHelp: Record<string, string> = {
     "Muestra cómo se distribuye la intención de consumir, desde respuestas positivas hasta negativas.",
   aceptacion_concepto:
     "Muestra el porcentaje de valoraciones 4 y 5 del concepto, sobre la base de esa pregunta.",
+  valoracion_concepto:
+    "Muestra cómo se reparten todas las notas del concepto (1 a 5). Cada porcentaje es el número de respuestas de esa nota dividido por la base de la pregunta ×100. No es un promedio ni el resumen de notas 4–5. El CSV no define qué significa cada extremo de la escala; hace falta el cuestionario para interpretarlos como rechazo o aceptación.",
   precio:
     "Muestra las preferencias de precio declaradas; ayuda a explorar alternativas, sin demostrar un precio óptimo.",
   duracion:
@@ -39,20 +41,21 @@ export const analysisHelp: Record<string, string> = {
   paquete:
     "Compara preferencias conjuntas de precio y duración; no mide conversión comercial.",
   diferenciacion:
-    "Muestra las valoraciones de la propuesta frente a otras opciones, según la escala del estudio.",
+    "Muestra la distribución de notas de la pregunta de diferenciación de la propuesta. Cada porcentaje = respuestas de la nota / base de esa pregunta ×100. Es una percepción declarada; el significado exacto de 1 y 5 debe confirmarse con el cuestionario. No demuestra una ventaja competitiva real ni se calcula con las preferencias de logotipo.",
   identidad:
-    "Compara las alternativas de identidad visual para reconocer las más elegidas.",
-  logo: "Compara las alternativas de logotipo según las respuestas del estudio.",
+    "Compara las propuestas de identidad visual presentadas en la encuesta. Porcentaje = personas que eligieron cada opción / base de identidad ×100. La opción con más respuestas es la preferida; se conservan los empates. «Opción 1» es el código de una propuesta, no una nota ni el nombre de una marca. Las respuestas ambiguas permanecen en la base.",
+  logo: "Compara qué logotipo de los presentados eligió cada persona. Porcentaje = respuestas de cada logotipo / base de la pregunta ×100. Identifica una preferencia entre alternativas; no mide recuerdo, reconocimiento ni comprensión de marca.",
   sillon:
-    "Compara los modelos de sillón preferidos; ayuda a evaluar el equipamiento.",
-  isla: "Compara las propuestas de isla para orientar su diseño.",
+    "Compara los modelos de sillón elegidos entre las propuestas del estudio. Porcentaje = respuestas de cada modelo / base de la pregunta ×100. Mide preferencia declarada; no es una prueba de comodidad, calidad técnica o duración del equipo.",
+  isla: "Compara los diseños de isla o módulo comercial presentados. Porcentaje = respuestas de cada diseño / base de la pregunta ×100. Orienta qué propuesta explorar; no valida su costo, construcción ni funcionamiento.",
   cantidad:
-    "Compara las opciones de cantidad de sillones; expresa preferencias, no capacidad óptima.",
+    "Compara las alternativas sobre cantidad de sillones. Porcentaje = respuestas de cada alternativa / base de la pregunta ×100. «Opción 4» identifica la cuarta propuesta; no significa cuatro sillones sin consultar su imagen. Expresa preferencia, no capacidad óptima ni aforo permitido.",
   distribucion:
-    "Compara las distribuciones del espacio para orientar la experiencia de uso.",
-  elementos: "Muestra las preferencias sobre elementos visuales del espacio.",
+    "Compara las propuestas para distribuir los elementos dentro del espacio. Porcentaje = respuestas de cada distribución / base de la pregunta ×100. Orienta el diseño, pero no certifica accesibilidad, privacidad ni cumplimiento de medidas.",
+  elementos:
+    "Compara los conjuntos de elementos visuales propuestos para el espacio. Porcentaje = respuestas de cada alternativa / base de la pregunta ×100. El código de opción requiere consultar el material visual para saber qué elementos incluye; no se inventan colores o atributos ausentes del CSV.",
   ubicacion:
-    "Compara dónde prefieren encontrar el servicio dentro del centro comercial.",
+    "Compara las alternativas de ubicación del servicio presentadas al encuestado. Porcentaje = respuestas de cada opción / base de la pregunta ×100. La ubicación concreta de cada código se confirma con el material del estudio. No mide tráfico real ni rentabilidad del punto.",
   expectativas:
     "Agrupa lo que esperan del servicio; permite explorar necesidades expresadas en respuestas abiertas.",
   fidelizacion:
@@ -134,8 +137,68 @@ const help: Record<string, string> = {
   "Oportunidades regionales bajo los supuestos":
     "Compara la utilidad proyectada por sede con costos comunes; requiere validar los supuestos de cada ubicación.",
 };
+const predictiveHelp: Record<string, string> = {
+  "Cumplimiento de metas económicas":
+    "Número de metas cumplidas /3 ×100: margen mínimo, ROI objetivo del horizonte y recuperación dentro del plazo máximo. Las metas se leen de entradas_simulador.csv. Es un índice propuesto de cumplimiento, no una probabilidad de éxito. Si falta información para evaluar alguna meta, el porcentaje queda pendiente.",
+  "Saldo mensual estimado":
+    "Ingresos del primer mes menos el gasto mensual total ingresado. Es lo que quedaría bajo ese presupuesto; los conceptos que no hayas incluido todavía pueden reducirlo. No se denomina utilidad neta contable sin confirmar su cobertura.",
+  "Ingresos mensuales estimados":
+    "Personas que pasan al día × porcentaje que compraría /100 × días de atención × tarifa por sesión. Supone una sesión por comprador. La tarifa se toma del paquete seleccionado del CSV.",
+  "Clientes estimados por día":
+    "Personas que pasan frente al módulo × porcentaje estimado que compraría /100. Es demanda estimada, no una capacidad de atención ni una tasa nacional.",
+  "Retorno del escenario":
+    "Saldo acumulado del horizonte / inversión total ×100. Compara los ingresos y el presupuesto que ingresaste; si faltan conceptos de gasto, no es un ROI neto contable confirmado.",
+  "Margen del escenario":
+    "Saldo del primer mes / ingresos del primer mes ×100. Sin ingresos no se puede calcular el porcentaje. Depende de los conceptos incluidos en el gasto mensual.",
+  "Recuperación según presupuesto":
+    "Momento aproximado en que el flujo del escenario cubre el aporte inicial. Sin composición contable de caja, supone que el saldo estimado equivale a efectivo disponible; no es una recuperación definitiva ni garantizada.",
+  "Ventas para cubrir el gasto mensual":
+    "Gasto mensual total / tarifa por sesión, redondeado hacia arriba. Estima las sesiones que cubren el presupuesto mensual; no requiere calcular capacidad física.",
+  "Notas 4–5 del concepto":
+    "Suma los conteos de notas 4 y 5 y divide por la base propia de la pregunta, multiplicando por 100. La interpretación favorable requiere validar los anclajes originales de la escala.",
+  "Identidad preferida":
+    "Alternativa o alternativas con mayor conteo de respuestas para identidad visual. Una preferencia entre diseños no mide aceptación absoluta.",
+  "Comprensión y asociación":
+    "No hay una pregunta directa sobre comprensión o asociación identificada en los CSV actuales. No se infiere este indicador de las preferencias visuales.",
+  "Sedes del informe":
+    "Cuenta las seis sedes del estudio incluidas en el informe estratégico. Trujillo continúa disponible en los otros módulos.",
+  "Escenarios con cobertura contable":
+    "Cuenta las alternativas seleccionadas cuyo escenario de Predicción tiene gastos completos y cobertura de impuestos y depreciación declarada. No confirma rentabilidad ni contrato.",
+  "Sedes recomendadas":
+    "Solo se seleccionan dos sedes cuando las seis cuentan con escenarios comparables y revisados, se confirman criterios y escala y al menos dos cumplen los filtros de viabilidad. Los empates en el corte quedan pendientes.",
+  "Inversión inicial requerida":
+    "Total o parcial conocido del mismo escenario de Predicción. El estado indica si falta completar componentes; los parciales no se consideran inversión definitiva.",
+  "Gasto mensual":
+    "Importe del primer mes del escenario de Predicción. Si es parcial, incluye únicamente componentes conocidos y no habilita una evaluación económica completa.",
+  "Resultado con gastos declarados":
+    "Ingresos menos los gastos declarados; mientras falte confirmar impuestos, depreciación o composición mensual no se presenta como utilidad neta completa.",
+  "Utilidad neta estimada":
+    "Ingresos menos el gasto mensual total del escenario con cobertura contable declarada, incluyendo impuestos y depreciación cuando corresponden. Es una estimación condicionada.",
+  "ROI estimado":
+    "Utilidad acumulada del horizonte / inversión inicial total ×100. Usa directamente el resultado del motor de Predicción y no representa un retorno garantizado.",
+  "Margen neto estimado":
+    "Utilidad neta estimada / ingresos del primer mes ×100. Si no hay ingresos o cobertura contable, se muestra pendiente.",
+  "Capacidad operativa":
+    "El modelo simplificado no calcula capacidad física ni ocupación. Requiere validar layout, sillones, horarios y restricciones de la alternativa.",
+  "Punto de equilibrio":
+    "Menor número entero de sesiones mensuales que cubre el gasto del primer mes según la regla de costos del escenario de Predicción. No valida la capacidad física.",
+  "Utilidad neta mensual":
+    "Ingresos del primer mes menos gastos comerciales, operación, variables, depreciación, intereses e impuestos. Permite evaluar el resultado contable mensual bajo tus supuestos.",
+  "Utilidad neta acumulada":
+    "Suma de utilidades netas de cada mes del horizonte; no descuenta la inversión inicial. Puede diferir del efectivo generado.",
+  ROI: "Utilidad neta acumulada / inversión total × 100. Corresponde al horizonte seleccionado, no necesariamente a un año. Con deuda, la utilidad incluye intereses y el denominador sigue siendo la inversión total.",
+  "Conversión mínima requerida":
+    "Sesiones diarias necesarias / personas que pasan frente al módulo × 100. Las sesiones necesarias buscan cubrir los gastos o la meta de utilidad neta, con la regla comercial e impuestos configurados. No equivale a intención de encuesta.",
+  "Sesiones necesarias al día":
+    "Sesiones mensuales necesarias / días de atención. Se busca alcanzar la utilidad neta mensual objetivo con los costos configurados.",
+  "Sesiones necesarias al mes":
+    "Menor número entero de servicios que alcanza la ganancia neta objetivo del primer mes. Incluye renta variable, cargos, operación, depreciación, intereses e impuestos. Puede superar la capacidad disponible.",
+  "Ocupación necesaria":
+    "Sesiones necesarias / capacidad operativa mensual × 100. Más de 100 % indica que la meta requiere más capacidad de la configurada.",
+};
 export function indicatorHelp(label: string): string {
   return (
+    predictiveHelp[label] ??
     help[label] ??
     "Muestra el valor publicado de este indicador; consulta su unidad y fuente para interpretarlo."
   );

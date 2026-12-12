@@ -1,0 +1,8 @@
+﻿mall_id,campo,valor_fuente_1,valor_fuente_2,accion
+COM,area,8,16.2,confirmar plano
+BEL,area,17; 17.5,5x2.5=12.5,confirmar plano
+CAJ,ciudad,Chiclayo,Open Cajamarca,confirmar identidad
+HUA,area,alternativa 2x4,19,confirmar modulo
+ALL,renta_variable,5% Canvas,8.5% propuesta,confirmar contrato
+ALL,duracion,15/20/30 Canvas,20/40/60 guia Bellavista,confirmar tarifario
+ALL,vigencia,7 dias propuesta,fechas antiguas,renovar cotizacion

@@ -33,7 +33,9 @@ export function QuestionChart({
       />
     );
   const ambiguous = q.data.filter((d) => d.ambiguous);
+  const leader = [...q.data].sort((a, b) => b.count - a.count)[0];
   const insights = [
+    `${leader.name} registra ${leader.count} respuestas (${leader.value.toLocaleString("es-PE", { maximumFractionDigits: 2 })} % de su base de ${leader.base}).`,
     q.multiple
       ? "Selección múltiple: los porcentajes pueden sumar más de 100 %. Cada alternativa usa la base de su pregunta."
       : "Porcentaje = conteo / base de la pregunta × 100.",
@@ -47,7 +49,11 @@ export function QuestionChart({
   return (
     <ChartCard
       title={heading}
-      explanation={analysisIndicatorHelp(q.group)}
+      explanation={analysisIndicatorHelp(
+        q.dataset === "intencion_consumo" && q.group === "aceptacion"
+          ? "valoracion_concepto"
+          : q.group,
+      )}
       subtitle={`${baseLabel(q)} · ${site}`}
       option={
         donut &&

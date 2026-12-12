@@ -1,7 +1,9 @@
 "use client";
 import { VoiceCategoryChart } from "./VoiceCategoryChart";
 import { analysisIndicatorHelp } from "../../config/indicatorHelp";
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
+import { ChartCard } from "../../components/charts/ChartCard";
+import { bars } from "../../components/charts/options";
 import { MessageCircle, Search, X } from "lucide-react";
 import type { Catalog, Row } from "../../types/data";
 import { percent, integer } from "../../utils/format";
@@ -88,6 +90,32 @@ function CategoryDetail({
           <span className="voice-result-count" role="status">
             {visible.length} de {all.length} respuestas específicas
           </span>
+          <ChartCard
+            title={`Respuestas de ${category.name}`}
+            subtitle={`Base de categoría: ${category.count} · ${site}`}
+            option={bars(
+              visible.map((r) => ({
+                name: r.text,
+                value: r.percentage,
+                count: r.count,
+              })),
+              true,
+            )}
+            rows={visible.map((r) => ({
+              Respuesta: r.text,
+              Menciones: r.count,
+              Base: r.base,
+              Porcentaje: r.percentage,
+            }))}
+            source="voz_consumidor_detalle.csv"
+            explanation="Porcentaje = menciones de la respuesta / base de la categoría × 100. No equivale al porcentaje de toda la encuesta. La búsqueda conserva la base original."
+            insight={
+              all[0]
+                ? `La respuesta más frecuente es «${all[0].text}»: ${all[0].count} menciones (${percent(all[0].percentage)} de la categoría).`
+                : "Sin respuestas disponibles."
+            }
+            size={visible.length > 6 ? "large" : "regular"}
+          />
           <div className="voice-responses">
             {visible.map((r, i) => (
               <article key={`${r.text}-${i}`} className="voice-response">
@@ -112,6 +140,10 @@ function CategoryDetail({
 }
 export function Voice({ catalog, site }: { catalog: Catalog; site: string }) {
   const [selected, setSelected] = useState<string | null>(null);
+  const detailDialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    if (selected) detailDialog.current?.showModal();
+  }, [selected]);
   const groups = questions(catalog, site, "voz_consumidor");
   return (
     <div className="analysis-view">
@@ -162,7 +194,13 @@ export function Voice({ catalog, site }: { catalog: Catalog; site: string }) {
                     selected === JSON.stringify([site, q.group, category.name]),
                 )
                 .map((category) => (
-                  <section className="voice-selected-detail" key={selected}>
+                  <dialog
+                    ref={detailDialog}
+                    className="voice-selected-detail voice-dialog"
+                    key={selected}
+                    aria-label={`Respuestas: ${category.name}`}
+                    onCancel={() => setSelected(null)}
+                  >
                     <div className="panel-heading">
                       <div>
                         <h3>{category.name}</h3>
@@ -172,11 +210,12 @@ export function Voice({ catalog, site }: { catalog: Catalog; site: string }) {
                         </p>
                       </div>
                       <button
-                        className="icon-button"
+                        className="button button-plain"
                         aria-label="Cerrar detalle"
                         onClick={() => setSelected(null)}
                       >
                         <X size={18} />
+                        Volver al gráfico general
                       </button>
                     </div>
                     <CategoryDetail
@@ -185,7 +224,7 @@ export function Voice({ catalog, site }: { catalog: Catalog; site: string }) {
                       group={q.group}
                       category={category}
                     />
-                  </section>
+                  </dialog>
                 ))}
               <p className="chart-source">
                 Fuente: {voiceSource(catalog)} · Porcentaje general = conteo /

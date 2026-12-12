@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useState, useId } from "react";
 import { MapPin, Check, Layers3 } from "lucide-react";
 import geography from "../../../public/maps/peru.json";
 import departments from "../../../public/maps/departments-source.json";
@@ -34,18 +34,23 @@ export function PeruSelector({
   sites,
   selected,
   onChange,
+  multiple = true,
 }: {
   sites: string[];
   selected: string[];
   onChange: (sites: string[]) => void;
+  multiple?: boolean;
 }) {
+  const radioName = useId();
   const groups = locationGroups(sites),
     [focused, setFocused] = useState<string | null>(null);
   const toggle = (site: string) =>
     onChange(
-      selected.includes(site)
-        ? selected.filter((s) => s !== site)
-        : [...selected, site],
+      !multiple
+        ? [site]
+        : selected.includes(site)
+          ? selected.filter((s) => s !== site)
+          : [...selected, site],
     );
   const choose = (city: string) => {
     const group = groups.find((g) => g.city === city);
@@ -67,7 +72,11 @@ export function PeruSelector({
           <h2>
             Una mirada al Perú<span>.</span>
           </h2>
-          <p>Pulsa una ciudad para elegir las sedes que quieres comparar.</p>
+          <p>
+            {multiple
+              ? "Pulsa una ciudad para elegir las sedes que quieres comparar."
+              : "Pulsa una ciudad y elige la sede que quieres consultar."}
+          </p>
         </div>
         <svg
           viewBox="0 0 540 520"
@@ -88,9 +97,13 @@ export function PeruSelector({
             );
             const active =
               matching.length > 0 &&
-              matching.every((group) =>
-                group.sites.every((site) => selected.includes(site)),
-              );
+              (multiple
+                ? matching.every((group) =>
+                    group.sites.every((site) => selected.includes(site)),
+                  )
+                : matching.some((group) =>
+                    group.sites.some((site) => selected.includes(site)),
+                  ));
             return (
               <path
                 key={region.name}
@@ -135,7 +148,9 @@ export function PeruSelector({
                 role="button"
                 tabIndex={0}
                 aria-label={`${group.city}: ${count} de ${group.sites.length} sedes seleccionadas`}
-                aria-pressed={count === group.sites.length}
+                aria-pressed={
+                  multiple ? count === group.sites.length : count > 0
+                }
                 onClick={() => choose(group.city)}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
@@ -166,27 +181,33 @@ export function PeruSelector({
         <div className="peru-legend">
           <span>
             <i />
-            Todas sus sedes seleccionadas
+            {multiple ? "Todas sus sedes seleccionadas" : "Sede seleccionada"}
           </span>
           <span>
             <i />
-            Sin selección completa
+            {multiple ? "Sin selección completa" : "Sin seleccionar"}
           </span>
         </div>
         <p className="peru-map-note">
-          El color indica selección, no resultados de todo el departamento. Lima
-          se pinta al seleccionar sus dos sedes.
+          El color indica selección, no resultados de todo el departamento.{" "}
+          {multiple
+            ? "Lima se pinta al seleccionar sus dos sedes."
+            : "En Lima puedes elegir Comas o Bellavista."}
         </p>
       </div>
       <div className="peru-selection-panel">
         <span className="map-panel-icon">
           <Layers3 size={20} />
         </span>
-        <h3>{focused ?? "Arma tu comparación"}</h3>
+        <h3>
+          {focused ?? (multiple ? "Arma tu comparación" : "Elige tu sede")}
+        </h3>
         <p>
-          {focused && visible.length > 1
-            ? "Elige cada sede por separado. Sus respuestas y resultados se mantienen independientes."
-            : "Selecciona las sedes para descubrir sus diferencias. Puedes combinar distintas ciudades."}
+          {!multiple
+            ? "Elige una sede. Sus indicadores se actualizarán automáticamente."
+            : focused && visible.length > 1
+              ? "Elige cada sede por separado. Sus respuestas y resultados se mantienen independientes."
+              : "Selecciona las sedes para descubrir sus diferencias. Puedes combinar distintas ciudades."}
         </p>
         <div className="peru-selection-count">
           <strong>{selected.length}</strong>
@@ -199,7 +220,8 @@ export function PeruSelector({
               className={selected.includes(site) ? "active" : ""}
             >
               <input
-                type="checkbox"
+                type={multiple ? "checkbox" : "radio"}
+                name={multiple ? undefined : radioName}
                 checked={selected.includes(site)}
                 onChange={() => toggle(site)}
               />
@@ -209,12 +231,14 @@ export function PeruSelector({
             </label>
           ))}
         </div>
-        <div className="peru-selection-actions">
-          <button onClick={() => onChange([...sites])}>
-            Seleccionar todas
-          </button>
-          <button onClick={() => onChange([])}>Limpiar selección</button>
-        </div>
+        {multiple && (
+          <div className="peru-selection-actions">
+            <button onClick={() => onChange([...sites])}>
+              Seleccionar todas
+            </button>
+            <button onClick={() => onChange([])}>Limpiar selección</button>
+          </div>
+        )}
         {focused && (
           <button
             className="button button-secondary"
@@ -224,8 +248,8 @@ export function PeruSelector({
           </button>
         )}
         <p className="peru-selection-hint">
-          El mapa selecciona ubicaciones. Los indicadores de abajo comparan sus
-          respuestas.
+          El mapa selecciona las sedes. Los indicadores de abajo se actualizan
+          con tu selección.
         </p>
       </div>
     </section>

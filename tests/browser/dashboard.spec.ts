@@ -30,12 +30,12 @@ test("carga CSV, cambia vistas y adapta navegación sin desbordar", async ({
   ).toBe(true);
   await page
     .getByRole("button", {
-      name: "Ver tabla: Intención de consumo",
+      name: "Ver detalle: Intención de consumo",
       exact: true,
     })
     .click();
   await expect(
-    page.getByRole("cell", { name: "Definitivamente sí", exact: true }),
+    page.getByText("Definitivamente sí", { exact: true }),
   ).toBeVisible();
   await page
     .getByRole("button", {
@@ -52,44 +52,16 @@ test("carga CSV, cambia vistas y adapta navegación sin desbordar", async ({
     .getByRole("link", { name: "Predicción de datos", exact: true })
     .click();
   await expect(
-    page.getByRole("heading", { name: "Resumen predictivo." }),
+    page.getByRole("heading", { name: "Rentabilidad proyectada." }),
   ).toBeVisible();
-  await page.getByRole("button", { name: "Parámetros", exact: true }).click();
   await expect(
-    page.getByText("Construye tu escenario", { exact: true }),
+    page.getByRole("region", {
+      name: "Seleccionar sedes en el mapa del Perú",
+      exact: true,
+    }),
   ).toBeVisible();
-  const price = page.getByRole("spinbutton", {
-    name: "Precio por sesión",
-    exact: false,
-  });
-  await price.fill("20");
-  if (testInfo.project.name !== "desktop")
-    await page.getByRole("button", { name: "Abrir menú", exact: true }).click();
-  await page
-    .getByRole("link", { name: "Simulador comercial", exact: true })
-    .click();
-  await expect(
-    page.getByRole("heading", { name: "Simulador comercial.", exact: true }),
-  ).toBeVisible();
-  const parameters = page.getByRole("button", {
-    name: "Parámetros",
-    exact: true,
-  });
-  if ((await parameters.getAttribute("aria-expanded")) !== "true")
-    await parameters.click();
-  await expect(
-    page.getByRole("spinbutton", { name: "Precio por sesión", exact: false }),
-  ).toHaveValue("20");
-  await expect(page.getByText("S/ 15", { exact: true })).toHaveCount(0);
-  expect(
-    await page.evaluate(
-      () => document.documentElement.scrollWidth <= window.innerWidth,
-    ),
-  ).toBe(true);
-  await page.screenshot({
-    path: `test-results/${testInfo.project.name}-prediction.png`,
-    fullPage: true,
-  });
+  await expect(page.locator(".prediction-view .metric")).toHaveCount(7);
+  await expect(page.locator("table")).toHaveCount(0);
   expect(errors).toEqual([]);
 });
 test("estados de riesgo y segmentación no inventan conclusiones", async ({
@@ -101,20 +73,12 @@ test("estados de riesgo y segmentación no inventan conclusiones", async ({
       name: "El modelo de segmentación aún no está disponible",
     }),
   ).toBeVisible();
-  await page.goto("/prediccion/riesgo/");
+  await page.goto("/prediccion/comparativo/");
+  await expect(page.locator(".prediction-view .metric")).toHaveCount(0);
   await expect(
     page.getByRole("heading", {
-      name: "Las probabilidades necesitan supuestos explícitos",
+      name: "Comparativo de sedes.",
+      exact: true,
     }),
-  ).toBeVisible();
-  await expect(page.getByText("Obtener utilidad", { exact: true })).toHaveCount(
-    0,
-  );
-  await page.getByRole("checkbox").check();
-  await page
-    .getByRole("button", { name: "Simular riesgo", exact: true })
-    .click();
-  await expect(
-    page.getByText("Obtener utilidad", { exact: true }),
   ).toBeVisible();
 });

@@ -56,11 +56,8 @@ test("todas las vistas exportadas cargan sin errores", async ({
     "/analisis/diseno/",
     "/analisis/voz/",
     "/analisis/comparacion/",
-    "/prediccion/demanda/",
-    "/prediccion/financiero/",
-    "/prediccion/ganancias/",
-    "/prediccion/optimizacion/",
-    "/prediccion/ranking/",
+    "/prediccion/rentabilidad/",
+    "/prediccion/comparativo/",
   ]) {
     const response = await page.goto(path);
     expect(response?.ok()).toBe(true);

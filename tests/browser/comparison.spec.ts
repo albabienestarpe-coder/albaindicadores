@@ -21,9 +21,12 @@ test("cada indicador muestra solo su pregunta relacionada y una explicación", a
         name: "Respuestas que explican el indicador",
       }),
     ).toHaveCount(0);
-    await expect(page.locator(".chart-explanation").first()).toContainText(
-      "Cada barra representa una sede",
-    );
+    await expect(
+      page
+        .locator(".chart-explanation")
+        .filter({ hasText: "Cada barra representa una sede" })
+        .first(),
+    ).toContainText("Cada barra representa una sede");
     await expect(page.locator(".chart-explanation").first()).not.toContainText(
       "Muestra el valor publicado de este indicador",
     );
@@ -52,11 +55,9 @@ test("cada indicador muestra solo su pregunta relacionada y una explicación", a
       () => document.documentElement.scrollWidth <= innerWidth,
     ),
   ).toBe(true);
-  await page.goto("/prediccion/financiero/");
-  await expect(
-    page.locator(".financial-grid .indicator-explanation"),
-  ).toHaveCount(14);
-  await expect(page.locator(".metric .indicator-explanation")).toHaveCount(4);
+  await page.goto("/prediccion/comparativo/");
+  await expect(page.locator(".prediction-view .metric")).toHaveCount(0);
+  await expect(page.locator("table")).toHaveCount(0);
   expect(
     await page.evaluate(
       () => document.documentElement.scrollWidth <= innerWidth,

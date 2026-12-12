@@ -1,47 +1,41 @@
-# Actualizar CSV y publicar
+﻿# Actualizar CSV y desplegar
 
-## Incorporar resultados
+## Datos
 
-1. Procesa y valida los resultados en Python fuera de esta aplicación. Exporta únicamente agregados autorizados en UTF-8, según [csv-schema.md](csv-schema.md).
-2. Reemplaza los CSV en `public/data/analysis/` y `public/data/prediction/`, conservando IDs y columnas.
-3. Para una ciudad nueva, agrega sus filas con el mismo nombre de `ciudad` en los archivos pertinentes, incluidos indicadores y parámetros regionales. No hay que editar listas de ciudades, filtros ni componentes.
-4. Para incorporar cruces de paquetes, añade `preferencias_paquetes` al manifest si no existe. Para segmentos, publica sus filas con `estado=disponible`. No marques un modelo pendiente como disponible sin resultados.
-5. Actualiza `version` y `fuente` de cada archivo cambiado en `manifest.csv`. Cambia `modo` a `real` solo para datasets que realmente contienen resultados autorizados. Reemplaza todos los ejemplos antes de una entrega definitiva.
-6. Revisa los supuestos financieros. Los valores predeterminados son demostrativos, incluso si los resultados del estudio ya son reales. Opcionalmente publica columnas financieras regionales documentadas; completa los demás parámetros desde el simulador.
-7. Ejecuta `npm run lint`, `npm run typecheck`, `npm test` y `npm run build`. Verifica el estudio con `npm start`. Comprueba ambas vistas y los filtros de la nueva ciudad.
+Conserva los encabezados y el contenido UTF-8. Las encuestas publicadas permanecen en `public/data/analysis/`; los documentos comerciales y todos los CSV predictivos están en `data/private/analysis/` y `data/private/prediction/`. Nunca copies las condiciones comerciales a `public/`.
 
-No ejecutes `scripts/generate-demo.mjs` sobre datos reales: sobrescribe los archivos de ejemplo. No existe carga visible de archivos y no se necesita.
+El manifiesto conserva sus identificadores. El lector central resuelve qué archivos deben solicitarse por `/api/data/` y cuáles son agregados publicados. Los CSV comerciales adicionales se definen en el cargador y se unen por `mall_id` y `modulo_id`. Los archivos se solicitan sin caché; recarga el navegador para obtener una nueva versión.
 
-## Control de versiones en GitHub
+`entradas_simulador.csv` configura el formulario con sus encabezados reales: `campo,unidad,valor,estado`. Un valor vacío queda pendiente. Como el archivo actual no documenta restricciones, obligatoriedad ni descripciones, el resolver añade reglas semánticas de la aplicación y explica cuáles no proceden del CSV. Los campos adicionales necesarios para evitar supuestos implícitos se documentan en simulator-v2.md.
 
-El repositorio remoto es https://github.com/albabienestarpe-coder/albaindicadores y la rama principal es `main`. Esta carpeta tiene su propio repositorio Git, independiente de otros proyectos vecinos. `.gitignore` excluye dependencias, builds, secretos, capturas y resultados de pruebas. Conserva `package-lock.json` para instalaciones reproducibles.
+No ejecutes el generador de demostración sobre datos reales. Las modificaciones del usuario se guardan solo en memoria y no reescriben archivos.
 
-Para actualizar desde GitHub: abre el CSV con **Edit file**, reemplaza su contenido, actualiza el manifest y crea un commit o pull request. Para cambios de múltiples CSV relacionados, utiliza una rama y un solo pull request para mantenerlos coherentes. La acción `.github/workflows/ci.yml` verifica tipos, lint, unidades y compilación en cada PR y push a `main`.
+## Verificación local
 
-Antes de integrar revisa que no existan nombres, teléfonos, correos, identificadores, respuestas individuales ni información confidencial. El contrato se basa en datos agregados y no incluye autenticación.
+```sh
+npm run lint
+npm run typecheck
+npm test
+npm run test:browser
+npm run build
+npm start
+```
 
-## Vercel
+El lanzador de producción local utiliza Next.js en 127.0.0.1. Las pruebas pueden ejecutarse contra un servidor existente con `TEST_BASE_URL`.
 
-1. Importa el repositorio desde tu cuenta de Vercel.
-2. Selecciona Next.js, Node.js 22 o superior, comando de instalación `npm ci` y compilación `npm run build`.
-3. El proyecto usa `output: 'export'`; el resultado estático está en `out/`. Si eliges un preset estático, configura ese directorio como salida.
-4. Publica primero en preview y comprueba los CSV directamente y las rutas `/analisis/` y `/prediccion/`.
-5. Integra en `main` para publicar la siguiente versión. Sustituir CSV requiere un nuevo build/despliegue; el navegador vuelve a leer el catálogo al recargar.
+## Alojamiento
 
-No se requieren secretos, servidor de aplicación, base de datos ni variables de entorno. Subir a GitHub y desplegar en Vercel son pasos distintos: después de subir el proyecto, importa el repositorio en tu cuenta de Vercel para publicar el sitio.
+Se requiere un servidor compatible con Next.js y Node.js, no un alojamiento de archivos estáticos. El proyecto ya no genera una exportación en `out/`. No publiques exportaciones antiguas, porque pueden contener copias comerciales sin protección.
 
-## Otro alojamiento estático
+Para un alojamiento de Next.js:
 
-Publica el contenido de `out/` preservando la estructura de carpetas. Configura rutas con `index.html` en cada directorio: la aplicación usa `trailingSlash: true`. El hosting debe servir `.csv` como texto UTF-8, `.js` como JavaScript y `.css` como CSS. No se necesita una regla de SPA que envíe todos los archivos a la página principal, ya que cada ruta tiene su HTML exportado.
+1. Instala con `npm ci` y compila con `npm run build`.
+2. Configura `ALBA_AUTH_USER` y `ALBA_AUTH_PASSWORD` como secretos del servidor. No uses variables `NEXT_PUBLIC_` para credenciales.
+3. Usa HTTPS y arranca con `next start` o con la integración de servidor del proveedor.
+4. No establezcas `ALBA_LOCAL_ONLY` en ese entorno. El arranque local `npm start` utiliza esa excepción exclusivamente con enlace de red a 127.0.0.1; para alojamiento usa el proceso Next normal.
+5. Comprueba que una petición sin credenciales recibe 401, que las credenciales válidas permiten acceder y que `/data/prediction/condiciones_comerciales.csv` y `/data/analysis/centros_comerciales.csv` devuelven 404.
+6. Incluye `data/private/**/*.csv` en el artefacto de servidor. La configuración de trazado de Next.js incorpora estos archivos a la ruta API.
 
-Next.js también exporta payloads de navegación `__next.*.txt`. En un servidor estático genérico hay que resolver sus URLs a los archivos anidados exportados; por ejemplo, `__next.analisis.$d$section.__PAGE__.txt` corresponde a `__next.analisis/$d$section/__PAGE__.txt`. El previsualizador local ya aplica esta resolución y el tipo `text/x-component` para solicitudes RSC. Comprueba estas rutas en otro alojamiento para evitar errores de prefetch o recargas completas; no excluyas estos archivos al publicar `out/`.
+Sin credenciales configuradas, la producción alojada responde 503. No hay usuarios ni contraseñas predeterminados. El código no contiene secretos y esta tarea no publica el proyecto.
 
-Si el alojamiento impone un prefijo de ruta distinto de `/`, habrá que configurar `basePath` y adaptar las URLs de los CSV; este proyecto está preparado para un dominio en la raíz. No se ha configurado un dominio canonical porque aún no se ha indicado uno.
-
-Evita caché permanente de `/data/manifest.csv`. Los CSV incluyen su versión en el query string y se solicitan sin caché desde el cliente, pero un CDN con reglas propias podría ignorarlo. Tras desplegar, recarga la pestaña y verifica el aviso de modo, la fuente y los resultados.
-
-## Privacidad y SEO
-
-Noindex, nofollow y robots se mantienen por defecto; no se genera sitemap público. No son mecanismos de seguridad: los archivos estáticos son accesibles por URL. Si el contenido es privado, activa protección de acceso del alojamiento **antes** de subir datos reales. El hecho de alojar el código en un repositorio privado no vuelve privados los CSV desplegados.
-
-Publicar el dashboard para indexación o cambiar su política de acceso requiere una decisión explícita del cliente. En ese caso se deberán revisar metadata, dominio canonical, Open Graph y sitemap junto con la autorización para hacer públicos los agregados.
+Se conservan robots y metadatos para no indexar. La autenticación protege aplicación y API; noindex por sí solo no protege archivos. Los agregados de encuestas autorizados pueden seguir existiendo como recursos públicos; revisa su autorización antes de compartirlos.

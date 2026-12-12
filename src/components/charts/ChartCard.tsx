@@ -1,9 +1,11 @@
 "use client";
+import { IndicatorInfo } from "../common/IndicatorInfo";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import type { EChartsCoreOption, EChartsType } from "echarts/core";
 import Papa from "papaparse";
-import { Download, Maximize2, Table2, X, ImageDown } from "lucide-react";
+import { Download, Maximize2, ListFilter, X, ImageDown } from "lucide-react";
+import { RecordCards } from "../common/RecordCards";
 import { download } from "@/utils/format";
 import { indicatorHelp } from "../../config/indicatorHelp";
 const Canvas = dynamic(() => import("./ChartCanvas"), {
@@ -20,6 +22,7 @@ type Props = {
   tag?: string;
   size?: "regular" | "tall" | "large";
   explanation?: string;
+  visualOnly?: boolean;
 };
 export function ChartCard({
   title,
@@ -31,15 +34,24 @@ export function ChartCard({
   tag,
   size = "regular",
   explanation,
+  visualOnly = false,
 }: Props) {
   const [table, setTable] = useState(false),
-    [expanded, setExpanded] = useState(false);
+    [expanded, setExpanded] = useState(false),
+    [selected, setSelected] = useState<number | null>(null);
   const chart = useRef<EChartsType | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  const onReady = useCallback((c: EChartsType | null) => {
-    chart.current = c;
-  }, []);
+  const onReady = useCallback(
+    (c: EChartsType | null) => {
+      chart.current = c;
+      if (!visualOnly)
+        c?.on("click", (p) => {
+          if (typeof p.dataIndex === "number") setSelected(p.dataIndex);
+        });
+    },
+    [visualOnly],
+  );
   useEffect(() => {
     if (expanded) dialog.current?.showModal();
     else dialog.current?.close();
@@ -67,80 +79,91 @@ export function ChartCard({
           </div>
           <p>{subtitle}</p>
         </div>
-        <div className="chart-actions">
-          <button
-            className={`icon-button ${table ? "selected" : ""}`}
-            aria-label={`Ver ${table ? "gráfico" : "tabla"}: ${title}`}
-            title="Ver datos"
-            onClick={() => setTable(!table)}
-          >
-            <Table2 size={16} />
-          </button>
-          <button
-            className="icon-button"
-            aria-label={`Exportar CSV: ${title}`}
-            title="Exportar CSV"
-            onClick={() =>
-              download(
-                Papa.unparse(rows, { escapeFormulae: true }),
-                `${title}.csv`,
-              )
-            }
-          >
-            <Download size={16} />
-          </button>
-          <button
-            className="icon-button"
-            aria-label={`Exportar imagen: ${title}`}
-            title="Exportar imagen"
-            onClick={exportImage}
-          >
-            <ImageDown size={16} />
-          </button>
-          <button
-            className="icon-button"
-            aria-label={
-              expanded ? "Cerrar gráfico ampliado" : `Ampliar: ${title}`
-            }
-            title={expanded ? "Cerrar" : "Ampliar"}
-            onClick={() => setExpanded(!expanded)}
-          >
-            {expanded ? <X size={16} /> : <Maximize2 size={16} />}
-          </button>
-        </div>
+        {!visualOnly && (
+          <div className="chart-actions">
+            <IndicatorInfo
+              name={title}
+              meaning={explanation ?? indicatorHelp(title)}
+              formula={explanation ?? indicatorHelp(title)}
+              source={source}
+              base={subtitle}
+              current={
+                insight ??
+                `${rows.length} alternativas publicadas. Consulta el detalle para ver sus valores.`
+              }
+            />
+            <button
+              className={`icon-button ${table ? "selected" : ""}`}
+              aria-label={`Ver ${table ? "gráfico" : "detalle"}: ${title}`}
+              title="Ver datos"
+              onClick={() => setTable(!table)}
+            >
+              <ListFilter size={16} />
+            </button>
+            <button
+              className="icon-button"
+              aria-label={`Exportar CSV: ${title}`}
+              title="Exportar CSV"
+              onClick={() =>
+                download(
+                  Papa.unparse(rows, { escapeFormulae: true }),
+                  `${title}.csv`,
+                )
+              }
+            >
+              <Download size={16} />
+            </button>
+            <button
+              className="icon-button"
+              aria-label={`Exportar imagen: ${title}`}
+              title="Exportar imagen"
+              onClick={exportImage}
+            >
+              <ImageDown size={16} />
+            </button>
+            <button
+              className="icon-button"
+              aria-label={
+                expanded ? "Cerrar gráfico ampliado" : `Ampliar: ${title}`
+              }
+              title={expanded ? "Cerrar" : "Ampliar"}
+              onClick={() => setExpanded(!expanded)}
+            >
+              {expanded ? <X size={16} /> : <Maximize2 size={16} />}
+            </button>
+          </div>
+        )}
       </div>
       <p className="indicator-explanation chart-explanation">
         {explanation ?? indicatorHelp(title)}
       </p>
       {table ? (
-        <div className="data-table">
-          <table>
-            <thead>
-              <tr>
-                {Object.keys(rows[0] ?? {}).map((k) => (
-                  <th key={k}>{k}</th>
-                ))}
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((r, i) => (
-                <tr key={i}>
-                  {Object.values(r).map((v, j) => (
-                    <td key={j}>{v}</td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <RecordCards rows={rows} />
       ) : (
         <Canvas
           option={option}
-          label={`${title}. ${subtitle}. Los datos también están disponibles en tabla.`}
+          label={`${title}. ${subtitle}. Selecciona una categoría o abre el detalle accesible.`}
           onReady={onReady}
         />
       )}
-      {insight && <p className="chart-insight">{insight}</p>}
+      {selected !== null && rows[selected] && (
+        <section
+          className="chart-selection"
+          aria-label={`Detalle seleccionado: ${title}`}
+        >
+          <button
+            className="button button-plain"
+            onClick={() => setSelected(null)}
+          >
+            Volver al gráfico general
+          </button>
+          <RecordCards rows={[rows[selected]]} />
+        </section>
+      )}
+      <p className="chart-insight">
+        {insight ??
+          `${rows.length} registros disponibles. Selecciona una categoría para consultar sus valores; los datos faltantes se conservan como no disponibles.`}
+      </p>
       <p className="chart-source">Fuente: {source}</p>
     </>
   );

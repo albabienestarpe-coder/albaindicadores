@@ -6,7 +6,6 @@ import {
   irr,
   validate,
 } from "../src/utils/financial/engine";
-import { runRisk } from "../src/utils/prediction/risk";
 describe("motor financiero", () => {
   it("reconcilia ingresos, utilidad y caja usando un ejemplo independiente", () => {
     const p = {
@@ -117,41 +116,5 @@ describe("motor financiero", () => {
     expect(r.months[0].sessions).toBe(0);
     expect(r.months[0].occupancy).toBe(0);
     expect(r.breakEven).toBeNull();
-  });
-});
-describe("simulación de riesgo", () => {
-  it("requiere una distribución válida", () => {
-    expect(() =>
-      runRisk(defaults, {
-        minimumConversion: 5,
-        mostLikelyConversion: 3,
-        maximumConversion: 1,
-        trials: 100,
-        target: 1000,
-      }),
-    ).toThrow();
-  });
-  it("produce percentiles ordenados bajo una distribución explícita", () => {
-    let seed = 42;
-    const random = () => {
-      seed = (seed * 1664525 + 1013904223) >>> 0;
-      return seed / 2 ** 32;
-    };
-    const r = runRisk(
-      defaults,
-      {
-        minimumConversion: 1,
-        mostLikelyConversion: 3,
-        maximumConversion: 5,
-        trials: 500,
-        target: 10000,
-      },
-      random,
-    );
-    expect(r.p10).toBeLessThanOrEqual(r.p50);
-    expect(r.p50).toBeLessThanOrEqual(r.p90);
-    expect(r.profit + r.loss).toBeCloseTo(100);
-    expect(r.recovery).toBeGreaterThanOrEqual(0);
-    expect(r.recovery).toBeLessThanOrEqual(100);
   });
 });

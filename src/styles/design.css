@@ -54,6 +54,70 @@
   font-size: 11px;
   color: var(--muted);
 }
+.design-images figure.design-leading {
+  border: 2px solid var(--violet);
+  box-shadow: 0 4px 16px #a483d41a;
+}
+.design-images figcaption .design-winner {
+  display: inline-flex;
+  width: fit-content;
+  background: #e6dcfb;
+  color: #6341a7;
+  padding: 6px 10px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+.design-images figcaption .design-votes {
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+}
+.branding-gallery {
+  margin: 20px 0;
+}
+.branding-gallery .design-images {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.branding-gallery .design-images img {
+  height: 220px;
+}
+.design-image-dialog {
+  border: 0;
+  border-radius: 18px;
+  width: min(1100px, 94vw);
+  max-height: 94vh;
+  padding: 24px;
+  overflow: auto;
+}
+.design-image-dialog::backdrop {
+  background: #181528d9;
+}
+.design-image-dialog > img {
+  width: 100%;
+  height: auto;
+  max-height: 72vh;
+  object-fit: contain;
+}
+.design-image-dialog > button {
+  float: right;
+}
+.design-image-dialog h2 {
+  clear: both;
+  padding-top: 16px;
+}
+@media (max-width: 1000px) {
+  .branding-gallery .design-images {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 600px) {
+  .branding-gallery .design-images {
+    grid-template-columns: 1fr;
+  }
+  .branding-gallery .design-images img {
+    height: 230px;
+  }
+}
 .design-no-image {
   padding: 30px 15px;
   font-size: 13px;

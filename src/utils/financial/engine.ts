@@ -90,6 +90,20 @@ export type Month = {
   cumulative: number;
   accumulatedProfit: number;
   occupancy: number;
+  depreciation: number;
+};
+export type SimulationOptions = {
+  ignoreCapacity?: boolean;
+  initialInvestment?: number;
+  depreciation?: (month: number) => number;
+  dailyCapacity?: number;
+  dailyDemand?: (month: number) => number;
+  preciseSessions?: boolean;
+  costs?: (
+    month: number,
+    revenue: number,
+    loanInterest?: number,
+  ) => { expense: number; cashAdjustment?: number; interest?: number };
 };
 export function validate(p: Inputs): string[] {
   const errors: string[] = [];
@@ -127,7 +141,7 @@ export function validate(p: Inputs): string[] {
     );
   if (p.hours > 24 || p.days > 31 || !Number.isInteger(p.days))
     errors.push("Revisa las horas (hasta 24) y los días (enteros hasta 31).");
-  if (![1, 2, 3, 6, 12, 24].includes(p.months))
+  if (![1, 2, 3, 6, 12, 24, 36, 60].includes(p.months))
     errors.push("Horizonte no permitido.");
   if (p.loan > 0 && (p.loanMonths < 1 || !Number.isInteger(p.loanMonths)))
     errors.push("El plazo del préstamo debe ser un entero positivo.");
@@ -135,6 +149,11 @@ export function validate(p: Inputs): string[] {
 }
 export function npv(rate: number, flows: number[]) {
   return flows.reduce((sum, flow, t) => sum + flow / (1 + rate) ** t, 0);
+}
+export function profitMargin(net: number, revenue: number): number | null {
+  return Number.isFinite(net) && Number.isFinite(revenue) && revenue > 0
+    ? (net / revenue) * 100
+    : null;
 }
 export function irr(flows: number[]): number | null {
   // Only conventional cash flows have a unique meaningful root here.
@@ -159,8 +178,15 @@ export function simulate(
   p: Inputs,
   demandMultiplier = 1,
   referencePrice = p.price,
+  options: SimulationOptions = {},
 ) {
   const errors = validate(p);
+  if (
+    options.initialInvestment !== undefined &&
+    (!Number.isFinite(options.initialInvestment) ||
+      options.initialInvestment < 0)
+  )
+    errors.push("Inversión inicial total inválida.");
   if (errors.length) throw new Error(errors.join(" "));
   if (
     !Number.isFinite(demandMultiplier) ||
@@ -169,23 +195,25 @@ export function simulate(
   )
     throw new Error("Supuesto de demanda inválido.");
   const investment =
+    options.initialInvestment ??
     p.chairs * p.chairCost +
-    p.infrastructure +
-    p.installation +
-    p.transport +
-    p.permits +
-    p.launch +
-    p.deposit +
-    p.workingCapital +
-    p.otherSetup;
+      p.infrastructure +
+      p.installation +
+      p.transport +
+      p.permits +
+      p.launch +
+      p.deposit +
+      p.workingCapital +
+      p.otherSetup;
   if (p.loan > investment)
     throw new Error("El préstamo no puede superar la inversión inicial.");
   const equity = investment - p.loan;
   const dailyCapacity =
+    options.dailyCapacity ??
     (Math.floor((p.hours * 60) / (p.duration + p.cleaning)) *
       p.chairs *
       p.availability) /
-    100;
+      100;
   const fixed =
     p.rent +
     p.staff +
@@ -207,22 +235,38 @@ export function simulate(
     balance = p.loan;
   let payback: number | null = equity === 0 ? 0 : null;
   for (let i = 0; i < p.months; i++) {
-    const demand =
-      ((p.passers * p.conversion) / 100) *
-      demandMultiplier *
-      (1 + p.growth / 100) ** i *
-      (p.price / referencePrice) ** p.elasticity;
-    const sessions = Math.floor(Math.min(dailyCapacity, demand) * p.days);
+    const demand = options.dailyDemand
+      ? options.dailyDemand(i)
+      : ((p.passers * p.conversion) / 100) *
+        demandMultiplier *
+        (1 + p.growth / 100) ** i *
+        (p.price / referencePrice) ** p.elasticity;
+    const rawSessions =
+      (options.ignoreCapacity ? demand : Math.min(dailyCapacity, demand)) *
+      p.days;
+    const sessions = options.preciseSessions
+      ? rawSessions
+      : Math.floor(rawSessions);
     const revenue = sessions * p.price,
       variable = sessions * p.variable + (revenue * p.commission) / 100;
     const interest = balance * monthlyRate,
       principal =
         balance > 0 ? Math.min(balance, Math.max(0, payment - interest)) : 0;
     balance = Math.max(0, balance - principal);
-    const beforeTax = revenue - fixed - variable - p.depreciation - interest;
+    const adjustment = options.costs?.(i, revenue, interest) ?? {
+      expense: 0,
+      cashAdjustment: 0,
+      interest: 0,
+    };
+    const totalInterest = interest + (adjustment.interest ?? 0);
+    const monthFixed = fixed + adjustment.expense;
+    const monthDepreciation = options.depreciation?.(i) ?? p.depreciation;
+    const beforeTax =
+      revenue - monthFixed - variable - monthDepreciation - totalInterest;
     const taxes = (Math.max(0, beforeTax) * p.tax) / 100;
     const net = beforeTax - taxes,
-      cash = net + p.depreciation - principal;
+      cash =
+        net + monthDepreciation - principal + (adjustment.cashAdjustment ?? 0);
     const previous = cumulative;
     cumulative += cash;
     accumulatedProfit += net;
@@ -232,15 +276,16 @@ export function simulate(
       month: i + 1,
       sessions,
       revenue,
-      fixed,
+      fixed: monthFixed,
       variable,
-      interest,
+      interest: totalInterest,
       principal,
       taxes,
       net,
       cash,
       cumulative,
       accumulatedProfit,
+      depreciation: monthDepreciation,
       occupancy:
         dailyCapacity * p.days > 0
           ? (sessions / (dailyCapacity * p.days)) * 100
@@ -255,7 +300,7 @@ export function simulate(
     equity,
     dailyCapacity,
     months,
-    fixed,
+    fixed: months[0].fixed,
     payback,
     contribution,
     breakEven:

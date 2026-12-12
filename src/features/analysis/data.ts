@@ -40,18 +40,20 @@ export function metric(
 }
 export function analysisSites(catalog: Catalog): string[] {
   return [
-    ...new Set(
-      Object.values(catalog)
-        .filter(
-          (d) =>
-            ![
-              "parametros_regionales",
-              "modelos_predictivos",
-              "sensibilidad_precios",
-            ].includes(d.id),
-        )
-        .flatMap((d) => d.rows.map((r) => String(r.ciudad))),
-    ),
+    ...new Set([
+      ...(catalog.indicadores_regionales?.rows ?? []).map((r) =>
+        String(r.ciudad),
+      ),
+      ...(catalog.centros_comerciales?.rows ?? []).map(
+        (r) =>
+          (
+            ({ BEL: "Lima Bellavista", COM: "Lima Comas" }) as Record<
+              string,
+              string
+            >
+          )[String(r.mall_id)] ?? String(r.ciudad),
+      ),
+    ]),
   ].sort((a, b) => a.localeCompare(b, "es"));
 }
 /** Shared word prefixes group filter labels only; original identifiers always
@@ -169,7 +171,7 @@ export function baseLabel(q: Question): string {
   if (!q.data.length) return "Sin respuestas disponibles";
   return q.bases.length === 1
     ? `Base de la pregunta: ${q.bases[0].toLocaleString("es-PE")} respuestas`
-    : "Bases distintas por alternativa · consulta la tabla";
+    : "Bases distintas por alternativa · consulta el detalle";
 }
 export function preferred(q: Question): string | null {
   if (!q.data.length) return null;

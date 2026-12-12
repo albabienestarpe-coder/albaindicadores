@@ -23,10 +23,18 @@ const text = {
   color: cssToken("--muted"),
   fontSize: 12,
 };
+function displayNumber(value: unknown, unit: string) {
+  if (value === null || value === undefined || !Number.isFinite(Number(value)))
+    return "No disponible";
+  return unit === "%"
+    ? percent(Number(value))
+    : `${Number(value).toLocaleString("es-PE", { maximumFractionDigits: 2 })}${unit}`;
+}
 export function bars(
   data: Category[],
   horizontal = true,
   unit = "%",
+  labelSpace = 40,
 ): EChartsCoreOption {
   const option: EChartsCoreOption = {
     color: palette(),
@@ -34,12 +42,11 @@ export function bars(
     tooltip: {
       trigger: "axis",
       axisPointer: { type: "shadow" },
-      valueFormatter: (v: unknown) =>
-        unit === "%" ? percent(Number(v)) : `${v}${unit}`,
+      valueFormatter: (v: unknown) => displayNumber(v, unit),
     },
     grid: {
       left: horizontal ? 175 : 42,
-      right: 40,
+      right: labelSpace,
       top: 18,
       bottom: 36,
       containLabel: false,
@@ -52,8 +59,7 @@ export function bars(
             lineStyle: { color: cssToken("--border"), type: "dashed" },
           },
           axisLabel: {
-            formatter: (value: number) =>
-              unit === "%" ? percent(value) : `${value}${unit}`,
+            formatter: (value: number) => displayNumber(value, unit),
           },
         }
       : {
@@ -78,8 +84,7 @@ export function bars(
             lineStyle: { color: cssToken("--border"), type: "dashed" },
           },
           axisLabel: {
-            formatter: (value: number) =>
-              unit === "%" ? percent(value) : `${value}${unit}`,
+            formatter: (value: number) => displayNumber(value, unit),
           },
         },
     series: [
@@ -97,9 +102,7 @@ export function bars(
           show: true,
           position: horizontal ? "right" : "top",
           formatter: (params: unknown) =>
-            unit === "%"
-              ? percent(Number((params as { value: number }).value))
-              : `${(params as { value: number }).value}${unit}`,
+            displayNumber((params as { value: unknown }).value, unit),
           color: cssToken("--muted"),
           fontSize: 12,
         },
@@ -112,7 +115,11 @@ export function bars(
       {
         query: { maxWidth: 400 },
         option: {
-          grid: { left: horizontal ? 140 : 42, right: 35, bottom: 45 },
+          grid: {
+            left: horizontal ? 140 : 42,
+            right: Math.max(35, labelSpace),
+            bottom: 45,
+          },
           xAxis: horizontal
             ? { splitNumber: 2, axisLabel: { fontSize: 11 } }
             : { axisLabel: { width: 58, fontSize: 11, overflow: "break" } },

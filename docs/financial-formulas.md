@@ -1,70 +1,97 @@
-# Modelo financiero y límites
+# Fórmulas del modelo financiero
 
-Todos los cálculos se ejecutan localmente en `src/utils/financial/engine.ts`; no hay llamadas a servicios financieros. Los resultados son escenarios nominales bajo supuestos del usuario y no asesoría tributaria ni probabilidades validadas.
+El motor puro `src/utils/financial/engine.ts` se reutiliza mediante `features/prediction/model.ts`. El resolver mantiene las fuentes y los valores pendientes. Ningún resultado financiero se muestra mientras falten parámetros indispensables o reglas del escenario.
 
-## Capacidad y demanda
+## Demanda, mezcla y capacidad
 
-- Ciclos completos por sillón/día = `floor(horas × 60 / (duración + limpieza))`.
-- Capacidad diaria equivalente = `ciclos × sillones × disponibilidad / 100`.
-- Demanda diaria del mes m = `transeúntes × conversión / 100 × multiplicador × (1 + crecimiento/100)^(m−1) × (precio/precioReferencia)^elasticidad`.
-- Sesiones vendidas mensuales = `floor(min(demanda diaria, capacidad diaria) × días)`.
-- Ocupación = `sesiones / (capacidad diaria × días) × 100`; cero si no hay capacidad.
+- Participaciones de paquetes: deben sumar 100 %. Cada una debe estar entre 0 y 100.
+- Ticket ponderado = suma de precio de cada paquete × participación.
+- Duración ponderada = suma de duración × participación.
+- Precio por minuto de un paquete = precio / minutos positivos.
+- Si los precios incluyen IGV, el ingreso neto unitario es ticket / (1 + IGV). Si están excluidos, el ticket es ingreso neto.
+- Demanda diaria del mes m = tráfico frente al módulo × conversión / 100 × factor de escenario × (1 + crecimiento / 100)^(m−1) × (precio neto / precio neto documental de referencia)^elasticidad.
+- La demanda se limita al tráfico disponible bajo el supuesto de una sesión por persona; un multiplicador no crea compradores fuera de esa base. La elasticidad solo se activa si el usuario proporciona un valor entre −5 y 0. Sin ella, el precio no cambia la demanda. El factor de escenario vacío representa el escenario base, sin aumento ni reducción de demanda.
+- Ciclos completos por sillón y día = floor(horas × 60 / (duración ponderada + preparación)).
+- Capacidad diaria = ciclos × sillones × disponibilidad / 100.
+- Sesiones atendidas = min(demanda diaria, capacidad diaria) × días.
+- Demanda no atendida = max(0, demanda diaria − capacidad diaria) × días.
+- Ocupación = sesiones / capacidad mensual × 100. Si no hay capacidad, la ocupación operativa es cero; una ocupación requerida sin denominador es no calculable.
 
-Supone una sesión por consumidor, sin repetición, filas de espera, estacionalidad ni efectos de marketing estimados. La disponibilidad es una proporción de capacidad equivalente, no un número adicional de sillones. El crecimiento modifica la demanda, nunca permite exceder la capacidad. Los visitantes totales son contexto y limitan los transeúntes, que son la base de conversión. La preferencia del estudio no se usa como conversión.
+Las cantidades fraccionarias representan volúmenes esperados en escenarios. La necesidad mínima de sesiones para una meta se redondea al siguiente servicio entero. La parte entera de los ciclos es una restricción de operación, no un redondeo monetario. Se asume una sesión por comprador. No hay repetición, estacionalidad ni conversión inferida de encuestas.
 
-Multiplicadores comparativos de demanda: pesimista 0.65, base 1, optimista 1.35. Son **supuestos demostrativos**, no intervalos de confianza. El personalizado permite definir su porcentaje de demanda base. La elasticidad predeterminada es cero. Si el usuario o CSV aporta una elasticidad, el precio de referencia queda fijado al inicio del escenario de la ciudad.
+La afluencia total del mall es contexto, no tráfico frente al módulo. Solo se normalizan periodos confirmados. Una capacidad física observada genera advertencia cuando la cantidad seleccionada la supera. La viabilidad de una meta también revisa la capacidad física estimada si está disponible; no confirma por sí sola un plano.
 
-## Resultados mensuales
+## Condiciones comerciales
 
-`Ingresos = sesiones × precio`.
+Se selecciona un único módulo por `(mall_id, modulo_id)`. Las condiciones se leen desde sus columnas originales. La cotización permanece por confirmar y el usuario revisa las reglas utilizadas.
 
-Costos fijos: alquiler, personal, electricidad, mantenimiento, limpieza mensual, publicidad y otros gastos mensuales.
+- Renta mínima reajustada = renta base × (1 + incremento anual)^floor(meses transcurridos / 12) × (1 + IPC por periodo)^floor(meses transcurridos / duración del periodo).
+- Renta variable = ingresos netos × renta_variable_pct / 100.
+- Regla máximo: max(renta mínima, renta variable). Regla aditiva: renta mínima + renta variable. El usuario debe seleccionar la regla.
+- Gastos comunes y promoción = base seleccionada × sus porcentajes documentados. La base puede ser renta mínima, renta aplicada o ventas; no se presume una base contractual ausente del CSV.
+- Rentas adicionales del año = rentas_anuales − 12. Su gasto se provisiona mensualmente: renta mínima reajustada × rentas adicionales / 12. El efectivo correspondiente se paga al cierre de cada año de operación. Este calendario es un supuesto explícito que debe contrastarse con el contrato. Si el contrato documenta menos de 12 rentas, se exige otra regla y no se calcula silenciosamente.
+- El IPC y el incremento anual se aplican acumulativamente. El usuario debe revisar esta regla; el CSV no documenta si se sustituyen entre sí. No se inventa un valor de IPC: se exige el porcentaje o un cero explícito.
+- El mes de inicio identifica el calendario del escenario; el año de operación se cuenta desde ese mes.
 
-`Costos variables = sesiones × costo variable unitario + ingresos × comisión/100`.
+Los valores de renta que incluyen IGV se convierten a su base neta antes de calcular gastos. Si el IGV se considera costo no recuperable, se incorpora a los cargos; si se asume crédito en el mismo mes, se usa el gasto neto y se neutraliza ese IGV de caja en ese mes. No se reconstruye una liquidación tributaria, créditos por inversión ni saldos de IGV.
 
-`Resultado antes de impuestos = ingresos − costos fijos − variables − depreciación − intereses`.
+## Inversión inicial
 
-`Impuestos = max(0, resultado antes de impuestos) × tasa/100`.
+- Costo de sillones = cantidad seleccionada × costo unitario documental × tipo de cambio cuando la moneda es USD. En PEN no se vuelve a convertir.
+- Activos depreciables del escenario = sillones + importación/transporte + tributos de importación + acondicionamiento + equipamiento adicional/otros capex.
+- Depósito de garantía = renta mínima nominal × meses de depósito documentados.
+- Fianza: se separan el costo inicial de emisión y el respaldo en efectivo ingresados por el usuario; los meses de cobertura documentados no se confunden con ese desembolso.
+- Pie de ingreso = renta base × meses documentados. El usuario indica si es anticipo de renta o derecho de ingreso.
+- Si es anticipo, se incluye en el desembolso inicial y se acredita contra los primeros pagos de renta, sin descontar dos veces el gasto. Si es derecho de ingreso, se amortiza durante el contrato.
+- Reserva de capital = meses de reserva documentados × (gastos operativos fijos + cargos comerciales fijos del primer mes). Es una reserva prudente; puede incluir provisiones de rentas adicionales y no pretende sustituir un presupuesto de tesorería.
+- Capital de trabajo total = reserva calculada + capital adicional ingresado.
+- Inversión total = activos + garantía o fianza en efectivo + capital de trabajo total + pie de ingreso + revisión del proyecto.
+- Capital propio = inversión total − préstamo. El préstamo no puede superar la inversión.
 
-`Utilidad neta = resultado antes de impuestos − impuestos`.
+No se multiplican automáticamente los sillones por todas las islas del plan: cada escenario corresponde al módulo seleccionado. La garantía y el capital de trabajo no se liberan automáticamente al cierre, ni se añade un valor de venta de activos.
 
-`Flujo al inversionista = utilidad neta + depreciación − principal del préstamo pagado`.
+## Ganancia y caja
 
-El campo impuestos es una tasa simplificada editable, sin IGV, créditos fiscales, compensación de pérdidas ni régimen tributario automático. El precio se interpreta como ingreso unitario neto de cualquier impuesto indirecto. La depreciación es un gasto contable mensual introducido por el usuario. No consume efectivo y el modelo no calcula vida útil ni valor residual automáticamente. Los gastos totales contables incluyen costos fijos, variables, depreciación e intereses; los impuestos se muestran por separado.
+- Ingresos = sesiones atendidas × precio neto ponderado.
+- Variables = sesiones × costo variable por sesión + ingresos × comisión de pago / 100.
+- Excedente operativo = ingresos − gastos operativos − cargos comerciales − variables.
+- Depreciación = activos depreciables / vida útil en meses, hasta agotar esa vida; si corresponde, se añade amortización del derecho de ingreso y del costo de emisión de la fianza durante el contrato.
+- Antes de impuestos = excedente operativo − depreciación − intereses.
+- Impuesto = max(0, antes de impuestos) × tasa ingresada / 100.
+- Utilidad neta = antes de impuestos − impuesto.
+- Caja = utilidad neta + depreciación − principal de préstamo + ajuste entre gastos comerciales devengados y pagos efectivos.
+- El ajuste comercial suma la provisión no pagada de rentas adicionales y el anticipo aplicado, y descuenta el pago anual adicional cuando corresponde.
+- Utilidad acumulada = suma de utilidades de cada mes; no resta la inversión inicial.
+- Caja acumulada después de inversión = −capital propio + suma de caja mensual.
 
-## Inversión y deuda
+Los gastos operativos del usuario son importes finales mensuales; no se les infiere un tratamiento tributario ausente. La comisión se calcula sobre ingresos netos en este modelo. El costo variable por sesión no debe duplicar consumibles ya incluidos como gasto mensual.
 
-Inversión total = costo unitario × sillones + infraestructura + instalación + transporte + permisos + publicidad inicial + garantía + capital de trabajo + otros gastos.
+El préstamo usa cuota fija, tasa mensual nominal = tasa anual / 12, separando intereses y principal. Después del vencimiento no cobra nuevas cuotas. Los intereses mensuales adicionales son una entrada separada, para obligaciones no representadas por ese préstamo; no deben duplicarlo.
 
-Capital del inversionista = inversión total − préstamo recibido. El préstamo no puede superar la inversión. El flujo inicial del inversionista es el negativo de su capital. El capital de trabajo y la garantía no se devuelven automáticamente al final.
+## Equilibrio y modo de meta
 
-Se usa préstamo amortizable a cuota fija, tasa mensual = interés nominal anual / 12. Si la tasa es cero, la cuota es principal / plazo. En cada mes se separa interés del principal y se limita el principal al saldo; después de pagar el préstamo no se siguen cobrando cuotas. No se incluyen comisiones bancarias ni nuevos desembolsos.
+El modelo evalúa la utilidad neta del primer mes a diferentes cantidades de sesiones, manteniendo las reglas no lineales de alquiler y cargos. Busca por bisección la menor cantidad que alcanza la meta y la redondea al servicio entero siguiente. La meta cero es el punto de equilibrio contable. Si no se encuentra un punto finito en el rango admitido, se muestra como no alcanzable.
+
+- Sesiones diarias necesarias = sesiones mensuales necesarias / días de atención.
+- Conversión mínima = sesiones diarias necesarias / tráfico diario × 100. Sin tráfico positivo no es calculable.
+- Ocupación requerida = sesiones necesarias / capacidad mensual × 100; puede superar 100 %.
+- Sillones necesarios = ceil(sesiones diarias necesarias / capacidad diaria de un sillón). Sin capacidad unitaria positiva, no es calculable.
+- Viabilidad condicionada = la meta cabe en capacidad operativa, tráfico disponible y capacidad física estimada si existe. No prueba demanda real.
+
+El modo de meta no requiere conversión ni crecimiento. El objetivo es una utilidad neta mensual del primer mes, no una meta de caja ni utilidad acumulada.
 
 ## Evaluación
 
-- Utilidad acumulada: suma de utilidades mensuales; no resta la inversión inicial.
-- Flujo acumulado después de inversión: `−capital inversionista + suma de flujos mensuales`.
-- Margen neto: `utilidad / ingresos × 100`; no calculable si ingresos es cero.
-- ROI contable: `utilidad acumulada / inversión total × 100`; no calculable si inversión es cero. Incluye el gasto por intereses y no debe interpretarse como una TIR ni como flujo libre del proyecto sin deuda.
-- Punto de equilibrio contable del primer mes: `ceil((fijos + depreciación + intereses) / (precio × (1 − comisión/100) − variable unitario))`. Si la contribución es cero o negativa, no hay un punto finito. Puede superar la capacidad; no se oculta ese resultado.
-- Recuperación: primer cruce del flujo acumulado desde negativo a cero o positivo. Se interpola linealmente dentro del mes. «No alcanzada» significa que no se logra dentro del horizonte, sin extrapolar. Si no se aporta capital propio, recuperación es cero; esto no implica que el proyecto carezca de deuda.
-- VAN del inversionista: suma descontada de su flujo inicial y flujos mensuales. Tasa mensual efectiva = `(1 + tasa anual/100)^(1/12) − 1`.
-- TIR: raíz mensual de VAN = cero, resuelta por bisección para flujos convencionales con desembolso inicial negativo y flujos posteriores no negativos. Anualización = `((1 + TIR mensual)^12 − 1) × 100`. Flujos no convencionales, inversión propia cero o ausencia de raíz se muestran como no calculables. Una TIR negativa puede ser válida.
+- Margen neto = utilidad / ingresos × 100, sin calcular si los ingresos son cero.
+- ROI contable = utilidad acumulada / inversión total × 100, para el horizonte seleccionado. Con deuda, el numerador incluye intereses; no equivale a retorno de un proyecto sin financiamiento.
+- Recuperación = primer cruce de la caja acumulada a cero; se interpola linealmente dentro del mes. No se extrapola fuera del horizonte. Si el capital propio es cero, el plazo es cero, aunque exista deuda.
+- VAN del inversionista = valor presente de −capital propio y caja mensual, usando tasa mensual efectiva `(1 + tasa anual)^(1/12) − 1`. No se muestra VAN sin tasa proporcionada.
+- TIR = tasa mensual que hace VAN cero y se anualiza con `(1 + tasa mensual)^12 − 1`. Solo se resuelve para flujos convencionales; si no corresponde, se muestra no calculable.
 
-Los flujos se suponen al cierre de cada mes. No se incluyen reinversiones, inflación, variaciones de capital de trabajo, liquidación de activos ni devolución de garantías. Los horizontes son 1, 2, 3, 6, 12 y 24 meses.
+Los flujos se consideran al cierre de cada mes. Se conserva precisión interna y se redondea al presentar. No se aceptan resultados NaN o infinitos.
 
-## Riesgo Monte Carlo
+## Sensibilidad, comparación y riesgo
 
-Requiere aceptación explícita del usuario y distribución triangular de conversión: mínimo, más probable y máximo, entre 0 y 100, con mínimo < máximo. Las cifras iniciales del formulario son ejemplos; no se ejecutan ni se muestran probabilidades hasta activar y solicitar la simulación.
+Sensibilidad explora intervalos del usuario; no afirma un precio óptimo ni introduce elasticidad ficticia. El ranking excluye módulos incompletos y usa un mismo horizonte; no rellena costos con datos de otra sede.
 
-Se permiten 100–10 000 iteraciones. Solo se varía conversión; se mantienen costos y el resto de supuestos del escenario base. La sensibilidad al precio explícita se conserva. No se modelan correlaciones ni incertidumbre de costos, fallos operativos o demanda histórica.
-
-Utilidad = proporción de iteraciones con utilidad acumulada > 0; pérdida = utilidad < 0; recuperación = flujo final después de inversión ≥ 0; meta = utilidad acumulada ≥ objetivo. P10/P50/P90 son percentiles de utilidad acumulada simulada. La recuperación probabilística se mide al cierre del horizonte; la recuperación determinista es el primer cruce, conceptos que pueden diferir si se incurre en pérdidas posteriores.
-
-Estos porcentajes describen **los escenarios simulados bajo la distribución elegida**, no la posibilidad real de éxito de Alba. Una nueva ejecución produce variaciones de muestreo. Si cambian parámetros se descartan los resultados anteriores para evitar probabilidades desactualizadas.
-
-## Optimización y ranking
-
-La optimización compara 36 combinaciones: precios 10/15/20, duraciones 10/15/20 y sillones 2/3/4/5, manteniendo otros costos constantes. Ordena por utilidad acumulada; no resuelve una optimización universal. Se omiten combinaciones financieramente inválidas. Sin elasticidad, un mayor precio aumenta ingresos sin reducir demanda: el resultado **no demuestra** un precio comercial óptimo.
-
-El ranking mantiene la configuración y costos comunes, aplicando visitantes, transeúntes y conversión del primer centro de cada ciudad. Ordena por utilidad acumulada, ROI o recuperación. Expone inversión y margen, y deja riesgo y probabilidades sin estimar. Antes de comparar inversiones reales, se necesitan costos y distribuciones validados por ubicación; la vista no los inventa.
+Monte Carlo requiere distribución triangular de conversión mínima, más probable y máxima, justificación y activación explícita. Solo cambia la conversión, manteniendo condiciones, costos y capacidad. Utilidad positiva y pérdida son proporciones de utilidades acumuladas > 0 o < 0. Recuperación es caja final ≥ 0; no necesariamente coincide con el primer cruce de recuperación. La meta acumulada es opcional. Los percentiles e histogramas describen las simulaciones condicionadas, no probabilidades empíricas de éxito.

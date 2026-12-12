@@ -1,87 +1,65 @@
-# Alba Bienestar · Inteligencia comercial
+﻿# Alba Bienestar · inteligencia comercial
 
-Plataforma frontend en español para explorar estudios de mercado y simular una operación de bienestar. Next.js App Router, React, TypeScript estricto, Apache ECharts, Papa Parse y Lucide. Sin base de datos, autenticación ni servicios de pago. Los CSV se leen y los cálculos se ejecutan en el navegador.
+Aplicación existente en Next.js, React, TypeScript, ECharts y PapaParse. No utiliza base de datos. Análisis describe las encuestas y observaciones comerciales. Predicción visualiza exclusivamente los resultados precalculados de `resultados_rentabilidad.csv` y `resultados_paquetes.csv`.
 
-## Empezar
-
-Requiere Node.js 22.12 o superior y npm. En Windows PowerShell, si la política de ejecución bloquea `npm.ps1`, usa `npm.cmd` en lugar de `npm`.
+## Iniciar
 
 ```sh
-npm ci
+npm install
 npm run dev
 ```
 
-Abre **http://127.0.0.1:3000**. El desarrollo se limita a la interfaz de loopback.
+Abre http://127.0.0.1:3000. El servidor de desarrollo escucha únicamente en la interfaz local.
 
 ```sh
 npm run lint
 npm run typecheck
 npm test
+npm run test:browser
 npm run build
 npm start
 ```
 
-`build` genera una web estática en `out/`. `start` sirve esa exportación localmente, sin lógica de negocio en el servidor. No usar `next start` con `output: 'export'`. En otro puerto: configura la variable `PORT` al iniciar la previsualización estática.
+`npm start` sirve el build de Next.js en 127.0.0.1. Para otro puerto, establece `PORT`. La aplicación ya no se exporta a `out/`: los archivos comerciales se sirven mediante una ruta privada de servidor. No hay base de datos ni persistencia de escenarios en servidor.
 
-## Qué incluye
+## Uso
 
-- Dos módulos y 16 vistas: análisis del estudio y predicción comercial.
-- Sidebar plegable, grupos contraíbles y menú móvil accesible.
-- Filtros de ciudades descubiertas desde los CSV; comparación de indicadores y preferencias.
-- Gráficos diferidos con tooltip, ampliación, tabla, exportación CSV e imagen PNG.
-- Simuladores con 37 parámetros, escenarios pesimista/base/optimista/personalizado y horizontes de 1, 2, 3, 6, 12 y 24 meses.
-- Motor independiente con capacidad, costos, impuestos simplificados, deuda, utilidad, caja, recuperación, ROI, VAN y TIR.
-- Monte Carlo opcional con distribución triangular de conversión explícitamente aceptada por el usuario.
-- Exploración de 36 combinaciones de precio, duración y sillones; ranking regional con riesgo pendiente de evidencia.
-- Análisis conectado a los nueve CSV procesados del estudio real, con seis sedes independientes. El módulo de predicción conserva sus CSV y supuestos de demostración.
-- Estados de carga, error y ausencia de evidencia; formularios con divulgación progresiva.
+El análisis conserva ciudades y sedes separadas, mapa, preguntas, diseño, voz, comparación regional y evaluación comercial. Los gráficos permiten consultar categorías, abrir detalles en tarjetas, ampliar y exportar CSV o PNG. No hay tablas. La voz abre un diálogo con distribución de respuestas, búsqueda, conteos y bases independientes.
 
-La segmentación permanece pendiente hasta disponer de un modelo validado. La voz del consumidor se identifica como categorización exploratoria; las respuestas «Sin clasificar» se conservan. Las opciones ambiguas de diseño se señalan sin redistribuir sus conteos. Las imágenes y el significado de las opciones requieren los activos y el cuestionario autorizados.
+Predicción tiene dos pantallas: «Rentabilidad proyectada» y «Comparativo de sedes». Permite seleccionar una, varias o las seis sedes y consultar día, mes o año. Las 63 combinaciones se buscan directamente en el CSV; no se suman sedes ni se recalculan ingresos, gastos o recuperación.
 
-## Estructura
+Los únicos controles de Predicción son selectores de sedes, periodo e indicador comparativo. No hay formularios financieros, escenarios editables, tablas ni generación de CSV. Los archivos originales se mantienen intactos.
 
-```text
-public/data/             Catálogo y CSV públicos de análisis y predicción
-src/app/                 Rutas, metadata, favicon y robots
-src/components/          Layout, contexto del espacio, gráficos, tarjetas y estados
-src/features/analysis/   Lectura visual del estudio y comparación regional
-src/features/prediction/ Formularios, riesgo, optimización y ranking
-src/services/csv/        Parseo, validación, filtros y agrupación
-src/hooks/               Carga del catálogo compartida por sesión
-src/utils/financial/     Motor financiero puro
-src/utils/prediction/    Simulación de incertidumbre
-src/styles/              Todo el CSS y los tokens de marca
-tests/                   Pruebas unitarias y de navegador
-docs/                    Contratos CSV, fórmulas y operación
-scripts/                 Generador demo y previsualizador estático
-```
+Los KPI muestran sesiones, ingresos, gastos, ganancia operativa, capital inicial, reserva y recuperación. Los resultados por paquete se muestran para una sede individual. El comparativo ordena exclusivamente registros individuales, sin calcular nuevos indicadores.
 
-Las selecciones de ciudad y los parámetros se conservan al navegar por las vistas mientras la pestaña permanece abierta. No se guardan en un servidor ni sobreviven a una recarga. Los CSV se solicitan una vez por sesión de carga; recargar el navegador obtiene el catálogo publicado. La versión del manifest se añade a la URL de cada CSV y se usa `cache: 'no-store'`.
+El [Informe estratégico](/informe/) agrupa los pasos 2–4 en «Analizando Datos» y 5–7 en «Prediciendo datos». El mapa de Perú permite seleccionar sedes, manteniendo Comas y Bellavista independientes. La conexión financiera usa los resultados precalculados sin mostrar el bloque de evaluación anterior.
 
-## Datos y actualización
+## Archivos y privacidad
 
-Consulta [el contrato CSV](docs/csv-schema.md), [las fórmulas financieras](docs/financial-formulas.md) y [la guía GitHub y despliegue](docs/update-and-deploy.md).
+- `public/data/analysis/`: encuestas publicadas y recursos visuales autorizados.
+- `data/private/analysis/`: siete CSV de evaluación comercial, conservados sin alterar sus contenidos.
+- `data/private/prediction/`: CSV de condiciones, tarifas, inversión, configuración de entradas y archivos heredados de demostración.
+- `src/app/api/data/`: lectura validada de CSV privados, con caché desactivada.
+- `src/features/prediction/resolver.ts`: valores, procedencia, estado, validación y personalización.
+- `src/features/prediction/results.ts`: lectura lógica, búsqueda y validación de los resultados publicados; sin fórmulas financieras.
+- `src/utils/financial/engine.ts`: inversión, utilidad, préstamo, caja, VAN y TIR.
+- `src/styles/`: estilos separados y colores de marca.
 
-`node scripts/generate-demo.mjs` **sobrescribe** los CSV de ejemplo. No ejecutarlo después de incorporar datos reales. La aplicación y el build no ejecutan ese generador automáticamente.
+En producción alojada, `src/proxy.ts` protege la aplicación y la API mediante autenticación HTTP Basic. Configura `ALBA_AUTH_USER` y `ALBA_AUTH_PASSWORD` en el servidor, usa HTTPS y arranca con `next start`. Si faltan credenciales, responde 503; sin autorización, 401. No publiques los archivos privados ni uses `ALBA_LOCAL_ONLY=1` en un alojamiento accesible por red. Esa variable se reserva al lanzador local que enlaza 127.0.0.1. El modo de desarrollo también está destinado exclusivamente al uso local.
 
-Para cambiar la marca, empieza por `src/styles/variables.css`. Los breakpoints están concentrados en `responsive.css` (1600, 1200, 900 y 640 px); no pueden usarse variables CSS normales dentro de media queries. Los gráficos usan componentes ECharts seleccionados, cargados dinámicamente en el cliente.
+Se mantienen noindex, nofollow y robots. SEO no sustituye el control de acceso. No se ha realizado ningún despliegue.
 
-## Pruebas de navegador
+## Documentación
 
-```sh
-npm run test:browser
-```
+- [Predicción visual con resultados precalculados](docs/commercial-prediction.md).
+- [Simulador documental y UX V2](docs/simulator-v2.md).
+- [Fórmulas financieras y límites](docs/financial-formulas.md).
+- [Actualizar y desplegar](docs/update-and-deploy.md).
+- [Contrato de encuestas](docs/csv-schema.md).
+- [Auditoría, brechas y metodología del informe estratégico](docs/strategic-report-audit.md).
+- [Inventario de CSV inspeccionados](docs/strategic-csv-inventory.md).
+- [Entrega técnica del informe estratégico](docs/strategic-report-delivery.md).
 
-La configuración local usa Microsoft Edge instalado y valida 1440, 820 y 390 px. Para otro sistema usa `BROWSER_CHANNEL=chromium` e instala previamente el navegador de Playwright con `npx playwright install chromium`. La configuración acepta `TEST_BASE_URL` para probar una exportación estática ya servida, sin iniciar el servidor de desarrollo.
+Las pruebas de navegador usan Edge instalado en Windows y viewports de 1440, 820 y 390 px. En otro entorno configura `BROWSER_CHANNEL=chromium` e instala Chromium para Playwright. `TEST_BASE_URL` permite verificar un servidor existente. Las capturas quedan en `test-results/`.
 
-Las pruebas incluyen navegación, ausencia de desplazamiento horizontal, edición del simulador, tablas, diálogo accesible, riesgo explícito y estados sin segmentación. Los screenshots se guardan en `test-results/` y se excluyen de Git. CI ejecuta lint, tipos, unidades y build. El rendimiento y los Core Web Vitals deben medirse nuevamente en el alojamiento definitivo.
-
-## Publicación y privacidad
-
-Repositorio del proyecto: [albabienestarpe-coder/albaindicadores](https://github.com/albabienestarpe-coder/albaindicadores). La aplicación está preparada para exportación estática y despliegue en Vercel u otro hosting compatible. El despliegue en Vercel se configura importando este repositorio; no incluye secretos ni requiere variables de entorno.
-
-La política predeterminada es **no indexar**: metadata `noindex, nofollow` y robots que desaconseja rastrear todas las rutas. No se genera sitemap público ni URL canonical inventada sin un dominio confirmado.
-
-**Los archivos de `public/data/` son descargables directamente.** `noindex` y `robots.txt` no protegen información. Publica solo agregados autorizados; para datos privados, configura protección en el alojamiento antes de subirlos.
-
-La intención de la encuesta y la aceptación no se convierten en ventas. Los escenarios son hipótesis, y las probabilidades Monte Carlo dependen de los supuestos elegidos, sin validación comercial. Consulta las limitaciones del modelo antes de tomar decisiones.
+El generador de demostración heredado no se ejecuta automáticamente. No lo utilices sobre datos reales ni para publicar información comercial.

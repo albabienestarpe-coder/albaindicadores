@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
-  output: "export",
+  outputFileTracingIncludes: {
+    "/api/data/*": ["./data/private/**/*.csv"],
+    "/api/design-assets": ["./public/data/Diseño e infraestructura/**/*"],
+  },
   trailingSlash: true,
   images: { unoptimized: true },
 };

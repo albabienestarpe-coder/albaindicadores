@@ -1,4 +1,10 @@
 import Papa from "papaparse";
+import {
+  resultSchemas,
+  validateResults,
+} from "../../features/prediction/results";
+import { csvUrl } from "./paths";
+import { loadCommercial } from "../../features/analysis/commercialLoader";
 import { defaults } from "../../utils/financial/engine";
 import type { Catalog, Cell, Row } from "../../types/data";
 
@@ -99,10 +105,11 @@ async function read(path: string): Promise<string> {
     throw new Error(`No pudimos leer ${path} (${response.status}).`);
   return response.text();
 }
-export type CatalogScope = "all" | "analysis";
+export type CatalogScope = "all" | "analysis" | "prediction";
 export async function loadCatalog(
   scope: CatalogScope = "all",
 ): Promise<Catalog> {
+  if (scope === "prediction") return loadResults();
   const manifest = parseCsv(await read("/data/manifest.csv"), [
     "id",
     "ruta",
@@ -137,7 +144,7 @@ export async function loadCatalog(
         ];
         const rows = parseCsv(
           await read(
-            `/data/${path}?v=${encodeURIComponent(String(m.version))}`,
+            `${csvUrl(path)}?v=${encodeURIComponent(String(m.version))}`,
           ),
           required,
         );
@@ -202,5 +209,31 @@ export async function loadCatalog(
         ] as const;
       }),
   );
-  return Object.fromEntries(datasets);
+  const catalog = Object.fromEntries(datasets);
+  Object.assign(catalog, await loadCommercial(scope === "all"));
+  if (scope === "all") Object.assign(catalog, await loadResults());
+  return catalog;
+}
+async function loadResults(): Promise<Catalog> {
+  const entries = await Promise.all(
+    Object.entries(resultSchemas).map(
+      async ([id, required]) =>
+        [
+          id,
+          {
+            id,
+            version: "Resultados publicados",
+            mode: "real" as const,
+            source: id + ".csv",
+            rows: parseCsv(
+              await read("/data/prediction/" + id + ".csv"),
+              required,
+            ),
+          },
+        ] as const,
+    ),
+  );
+  const catalog = Object.fromEntries(entries);
+  validateResults(catalog);
+  return catalog;
 }

@@ -50,6 +50,9 @@ test("voz: categorías dinámicas, detalle ordenado y búsqueda por sede", async
       },
     });
     await expect(group.locator(".voice-selected-detail")).toBeVisible();
+    await page
+      .getByRole("button", { name: "Cerrar detalle", exact: true })
+      .click();
     const category =
       general.find((r) => r.categoria === "Alimentación") ?? general[0];
     await group
@@ -83,6 +86,9 @@ test("voz: categorías dinámicas, detalle ordenado y búsqueda por sede", async
       String(expected[0].respuesta),
     );
     await search.fill("");
+    await page
+      .getByRole("button", { name: "Cerrar detalle", exact: true })
+      .click();
     expect(
       await page.evaluate(
         () => document.documentElement.scrollWidth <= innerWidth,

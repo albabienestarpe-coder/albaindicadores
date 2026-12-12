@@ -4,6 +4,7 @@ import { useMemo, useCallback } from "react";
 import type { EChartsType, EChartsCoreOption } from "echarts/core";
 import type { AnalysisCategory } from "./data";
 import { percent } from "../../utils/format";
+import { IndicatorInfo } from "../../components/common/IndicatorInfo";
 const Canvas = dynamic(() => import("../../components/charts/ChartCanvas"), {
   ssr: false,
   loading: () => <div className="skeleton chart-canvas" />,
@@ -106,6 +107,20 @@ export function VoiceCategoryChart({
   }, [sorted, selected]);
   return (
     <div className="voice-bar-chart">
+      <IndicatorInfo
+        name="Categorías de la voz del consumidor"
+        meaning={explanation}
+        formula="Menciones de la categoría / respuestas válidas de la pregunta × 100. Las categorías pueden superponerse; no se divide entre el total de menciones."
+        source="voz_consumidor.csv"
+        base={
+          data[0] ? `${data[0].base} respuestas válidas` : "Sin información"
+        }
+        current={
+          sorted[0]
+            ? `${sorted[0].name}: ${sorted[0].count} menciones (${percent(sorted[0].value)} de respuestas válidas).`
+            : "Sin categorías"
+        }
+      />
       <p className="indicator-explanation chart-explanation">
         Cada barra representa una categoría. {explanation} Su longitud muestra
         el porcentaje de respuestas válidas que la menciona; las categorías
@@ -136,6 +151,11 @@ export function VoiceCategoryChart({
           ))}
         </select>
       </label>
+      <p className="chart-insight">
+        {sorted[0]
+          ? `${sorted[0].name} es la categoría con más menciones: ${sorted[0].count}, equivalente al ${percent(sorted[0].value)} de respuestas válidas. Una respuesta puede aportar varias menciones.`
+          : "No hay categorías disponibles."}
+      </p>
     </div>
   );
 }

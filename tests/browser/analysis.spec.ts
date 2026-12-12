@@ -48,7 +48,14 @@ test("ciudades y sedes independientes con indicadores calculados del estudio", a
   await expect(
     page.getByText("Aceptación del concepto", { exact: true }),
   ).toBeVisible();
-  expect(requested.some((url) => url.includes("/prediction/"))).toBe(false);
+  expect(
+    requested.filter(
+      (url) =>
+        url.includes("/prediction/") &&
+        !url.endsWith("/condiciones_comerciales.csv") &&
+        !url.endsWith("/tarifas_propuestas.csv"),
+    ),
+  ).toEqual([]);
   expect(errors).toEqual([]);
   await expect(
     page.getByText("Modo demostración", { exact: true }),
@@ -62,7 +69,7 @@ test("precios abiertos y todas las categorías permanecen con su base", async ({
   await page.goto("/analisis/precios/");
   await expect(
     page.getByRole("button", {
-      name: "Ver tabla: Combinaciones de precio y duración",
+      name: "Ver detalle: Combinaciones de precio y duración",
       exact: true,
     }),
   ).toBeVisible();
@@ -71,7 +78,7 @@ test("precios abiertos y todas las categorías permanecen con su base", async ({
   for (const site of sites) {
     await selectSite(page, site);
     const button = page.getByRole("button", {
-      name: "Ver tabla: Combinaciones de precio y duración",
+      name: "Ver detalle: Combinaciones de precio y duración",
       exact: true,
     });
     if (await button.count()) await button.click();
@@ -82,12 +89,12 @@ test("precios abiertos y todas las categorías permanecen con su base", async ({
       }),
     });
     const expected = studyRows("preferencias_paquetes", site, "paquete");
-    await expect(card.locator("tbody tr")).toHaveCount(expected.length);
+    await expect(card.locator(".record-card")).toHaveCount(expected.length);
     const actual = await card
-      .locator("tbody tr")
+      .locator(".record-card")
       .evaluateAll((rows) =>
         rows.map((row) =>
-          [...row.querySelectorAll("td")].map((cell) => cell.textContent),
+          [...row.querySelectorAll("dd")].map((cell) => cell.textContent),
         ),
       );
     expect(actual.map((row) => row.slice(0, 4))).toEqual(
@@ -147,13 +154,10 @@ test("bases por pregunta, diseño ambiguo y voz exploratoria", async ({
     identity.getByText("Opciones ambiguas", { exact: true }),
   ).toBeVisible();
   await page
-    .getByRole("button", { name: "Ver tabla: Identidad visual", exact: true })
+    .getByRole("button", { name: "Ver detalle: Identidad visual", exact: true })
     .click();
   await expect(
-    identity.getByRole("cell", {
-      name: "Opción sin número (ambigua)",
-      exact: true,
-    }),
+    identity.getByText("Opción sin número (ambigua)", { exact: true }),
   ).toBeVisible();
   await page.screenshot({
     path: `test-results/${testInfo.project.name}-real-design.png`,

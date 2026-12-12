@@ -17,7 +17,7 @@ El análisis lee exclusivamente los nueve CSV de `public/data/analysis/` catalog
 
 1. Reemplaza los nueve archivos conservando encabezados y nombres; no ejecutes el generador de demostración sobre datos reales.
 2. Actualiza versión y fuente del manifest si cambian. La versión es metadata de actualización, no una lista de categorías ni de sedes.
-3. Ejecuta pruebas y build, y publica el nuevo resultado estático. Los CSV se incluyen en la exportación automáticamente.
+3. Ejecuta pruebas y build, y despliega la aplicación Next.js según update-and-deploy.md. Los CSV comerciales se conservan fuera de public y se sirven por la API privada.
 4. Recarga la pestaña tras desplegar. La aplicación solicita el manifest y los CSV sin caché HTTP del navegador; dentro de una pestaña comparte el catálogo para no descargarlo en cada navegación. Revisa las reglas de caché del CDN si el alojamiento las sobrescribe.
 
 No se necesitan cambios de componentes al añadir sedes, categorías, grupos o indicadores dentro del contrato actual. Los datos del estudio no se modifican ni se regeneran durante las pruebas o la compilación.

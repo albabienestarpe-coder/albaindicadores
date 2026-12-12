@@ -15,18 +15,17 @@ import { percent, integer } from "../../utils/format";
 import { QuestionChart } from "./QuestionChart";
 import { Design } from "./Design";
 import { Voice } from "./Voice";
+import { Commercial, CommercialSummary, Tariffs } from "./Commercial";
 import { Regional } from "./Regional";
 import { PublishedIndicators } from "./PublishedIndicators";
+import { studySummary } from "./studySummary";
 import {
   baseLabel,
   indicatorValue,
-  isPositive,
   metric,
   metricRow,
   preferred,
-  question,
   questions,
-  rate,
 } from "./data";
 
 export function Analysis({
@@ -38,23 +37,16 @@ export function Analysis({
   city: string;
   section: string;
 }) {
-  const intent = question(catalog, site, "intencion_consumo", "intencion");
-  const interest = question(catalog, site, "intencion_consumo", "interes");
-  const positive = rate(intent, isPositive),
-    interestRate = rate(interest, isPositive);
-  const prices = question(catalog, site, "preferencias_precios", "precio"),
-    duration = question(catalog, site, "preferencias_duracion", "duracion");
-  const factors = question(
-    catalog,
-    site,
-    "comportamiento_consumidor",
-    "factores",
-  );
-  const leaders = [...factors.data]
-    .sort((a, b) => b.count - a.count)
-    .slice(0, 2)
-    .map((d) => d.name)
-    .join(" y ");
+  const {
+    intent,
+    interest,
+    positive,
+    interestRate,
+    prices,
+    duration,
+    factors,
+    leaders,
+  } = studySummary(catalog, site);
   const n = metric(catalog, site, "validas"),
     records = metric(catalog, site, "registros");
   const displayRate = (value: number | null) =>
@@ -78,6 +70,9 @@ export function Analysis({
       />
     );
   };
+
+  if (["centros", "ubicaciones", "competencia", "hipotesis"].includes(section))
+    return <Commercial catalog={catalog} site={site} section={section} />;
 
   if (section === "comparacion")
     return (
@@ -120,6 +115,7 @@ export function Analysis({
             categorías; no se convierten en cero ni se excluyen de la base.
           </p>
         </div>
+        <Tariffs catalog={catalog} site={site} />
         <div className="chart-grid">
           {[
             ...questions(catalog, site, "preferencias_precios"),
@@ -254,6 +250,7 @@ export function Analysis({
         <QuestionChart catalog={catalog} site={site} q={prices} />
         <QuestionChart catalog={catalog} site={site} q={duration} />
       </div>
+      <CommercialSummary catalog={catalog} />
       <PublishedIndicators catalog={catalog} site={site} />
     </div>
   );
